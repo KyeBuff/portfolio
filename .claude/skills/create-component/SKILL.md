@@ -17,14 +17,15 @@ Ask the user these questions before inspecting the design or writing files:
 
 Do not create or modify component files until all three answers are available. If the user does not have a Figma link, explain that the design cannot be pulled from Figma MCP and ask whether they want to proceed from a written description instead. Do not invent missing design details without confirming them.
 
-## 2. Inspect the local project
+## 2. Create a worktree and inspect the local project
 
 After requirements are confirmed:
 
+- Call `EnterWorktree` to create an isolated worktree for this component, passing a `name` that includes the component name (e.g. `component-<component-name>`). Do this before any files are inspected or written. This switches the session into the new worktree for the remainder of the workflow.
 - Inspect the existing Astro and Preact setup, package scripts, TypeScript configuration, and nearby component conventions.
 - Check whether Preact and the Astro Preact integration are already configured. Reuse the existing setup and patterns; do not add a second framework or duplicate configuration.
 - Inspect the Figma layer with Figma MCP. If the MCP call fails, report the failure and ask for a replacement link or permission to continue from the available requirements.
-- Resolve the component’s output path before writing. All new or changed implementation files must be inside the repository’s `.claude/worktree/<component-name>` directory. Preserve the project’s established folder structure beneath that directory where possible.
+- Resolve the component’s output path before writing. All new or changed implementation files must be inside this worktree. Preserve the project’s established folder structure.
 
 ## 3. Build the component
 
@@ -49,7 +50,7 @@ When the design conflicts with WCAG 2.2 AA, preserve the accessible behavior and
 - Run the project’s relevant typecheck, lint, build, and focused test commands.
 - Verify the component at narrow and wide viewports, with keyboard-only navigation, visible focus, zoom/text resizing, and reduced motion enabled.
 - Check the browser accessibility tree or an equivalent automated accessibility check when available.
-- Confirm that no files outside `.claude/worktree` were created or modified by this skill.
-- Summarize the created files, the Figma layer used, any assumptions, accessibility decisions, validation performed, and any unresolved requirements.
+- Confirm that no files outside the worktree created in step 2 were created or modified by this skill.
+- Summarize the created files, the Figma layer used, any assumptions, accessibility decisions, validation performed, and any unresolved requirements. Note that the work remains in the worktree until the user asks to exit it (`ExitWorktree`, keeping or removing it).
 
 Never claim that a Figma design was inspected, an accessibility check passed, or a command succeeded unless it was actually performed.
