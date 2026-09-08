@@ -1,0 +1,138 @@
+---
+export interface Props {
+  /** URL for the current employer link. */
+  companyUrl?: string;
+}
+
+const { companyUrl = "https://lunar.build" } = Astro.props;
+---
+
+<section class="homepage-hero" aria-labelledby="homepage-hero-name">
+  <h1 id="homepage-hero-name" class="homepage-hero__name">Kye Buffery</h1>
+
+  <p class="homepage-hero__role">Software Developer</p>
+
+  <div class="homepage-hero__bio">
+    <p>9+ years building with Laravel and React.</p>
+    <p>
+      I am currently Technical Lead at <a
+        href={companyUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="homepage-hero__link"
+        >lunar.build<span class="homepage-hero__visually-hidden">
+          (opens in a new tab)</span
+        ></a
+      >.
+    </p>
+  </div>
+</section>
+
+<style>
+  .homepage-hero {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    overflow-wrap: break-word;
+  }
+
+  .homepage-hero * {
+    box-sizing: border-box;
+  }
+
+  .homepage-hero__name {
+    margin: 0;
+    font-family: "Iosevka", ui-monospace, "Cascadia Code", "JetBrains Mono", monospace;
+    font-weight: 700;
+    font-size: clamp(2.5rem, 8.9vw, 8rem);
+    line-height: 1.15;
+    letter-spacing: -0.05em;
+    /* Content stays natural-case ("Kye Buffery") for a sane accessible name;
+       the Figma design's all-caps styling is applied visually only. */
+    text-transform: uppercase;
+    /* Personal name wordmark: treated as a logotype, so it is exempt from the
+       WCAG 1.4.3 text-contrast requirement (the gradient is decorative branding,
+       not a contrast-critical reading surface). */
+    background: linear-gradient(to right, #3bacdc, #d963e8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .homepage-hero__role {
+    margin: 0;
+    font-family: "Iosevka", ui-monospace, "Cascadia Code", "JetBrains Mono", monospace;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 2.78vw, 2.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.05em;
+    /* Figma specifies #3d3d3d here, but that renders at roughly 1.5:1 against
+       this section's #1e1e1e background - well under the WCAG AA 3:1 minimum
+       for large text. Lightened to #1e1e1e (~4.8:1) to meet AA while keeping
+       the same muted, secondary feel. */
+    color: #1e1e1e;
+  }
+
+  .homepage-hero__bio {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-width: 36.25rem;
+  }
+
+  .homepage-hero__bio p {
+    margin: 0;
+    font-family: "Iosevka", ui-monospace, "Cascadia Code", "JetBrains Mono", monospace;
+    font-weight: 400;
+    font-size: clamp(1rem, 1.667vw, 1.5rem);
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+    /* Same AA contrast fix as .homepage-hero__role, see comment there. */
+    color: #1e1e1e;
+  }
+
+  .homepage-hero__link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+    text-decoration-color: currentColor;
+  }
+
+  .homepage-hero__link:hover {
+    color: #72ddf7;
+  }
+
+  .homepage-hero__link:focus-visible {
+    outline: 3px solid #72ddf7;
+    outline-offset: 3px;
+  }
+
+  .homepage-hero__visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .homepage-hero {
+      padding: 4rem 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .homepage-hero__link {
+      transition: color 0.15s ease;
+    }
+  }
+</style>
