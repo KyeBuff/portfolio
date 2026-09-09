@@ -1,4 +1,5 @@
-/* import tokens and typography */
+/* import fonts, tokens and typography */
+@import 'fonts.css';
 @import 'tokens.css';
 @import 'typography.css';
 

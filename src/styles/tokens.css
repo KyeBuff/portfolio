@@ -36,7 +36,7 @@
   --gradient-panel: linear-gradient(146.48deg, var(--color-blue-500) 12.094%, var(--color-magenta-500) 71.105%);
 
   /* Type */
-  --font-mono: "Iosevka", ui-monospace, "Cascadia Code", "JetBrains Mono", monospace;
+  --font-mono: "Iosevka Charon Mono", "Iosevka", ui-monospace, "Cascadia Code", "JetBrains Mono", monospace;
   --font-weight-regular: 400;
   --font-weight-bold: 700;
 }

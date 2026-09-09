@@ -1,0 +1,17 @@
+/* Self-hosted from Google Fonts (fonts.google.com/specimen/Iosevka+Charon+Mono),
+   served from /public/fonts so no request goes to Google at runtime. */
+@font-face {
+  font-family: "Iosevka Charon Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/iosevka-charon-mono-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Iosevka Charon Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/iosevka-charon-mono-700.woff2") format("woff2");
+}
