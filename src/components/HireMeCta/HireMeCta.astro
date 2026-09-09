@@ -14,12 +14,12 @@ const {
 ---
 
 <section class="hire-me-cta" aria-label="Availability and contact">
-  <p class="hire-me-cta__message">
+  <p class="hire-me-cta__message type-banner">
     I&rsquo;m available for freelance work and supporting open-source projects
   </p>
 
   <div class="hire-me-cta__actions">
-    <a class="hire-me-cta__button" href={`#${contactHref}`}>Contact me</a>
+    <a class="hire-me-cta__button type-button" href={`#${contactHref}`}>Contact me</a>
 
     <nav class="hire-me-cta__socials" aria-label="Social links">
       <ul>
@@ -74,7 +74,7 @@ const {
 
 <style>
   .hire-me-cta {
-    --accent: #72ddf7;
+    --accent: var(--color-cyan-400);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -82,7 +82,7 @@ const {
     gap: 1.5rem;
     width: 100%;
     padding: 1.5rem 2rem;
-    background: #3a3a3a;
+    background: var(--color-neutral-700);
     border-bottom: 6px solid var(--accent);
   }
 
@@ -93,12 +93,7 @@ const {
   .hire-me-cta__message {
     margin: 0;
     max-width: 60ch;
-    font-family: "Iosevka", ui-monospace, "Cascadia Code", "JetBrains Mono", monospace;
-    font-weight: 700;
-    font-size: 1.5rem;
-    line-height: 1.4;
-    letter-spacing: -0.05em;
-    color: #eeeeee;
+    color: var(--color-neutral-100);
     overflow-wrap: break-word;
   }
 
@@ -116,12 +111,12 @@ const {
     justify-content: center;
     min-height: 44px;
     padding: 0.7rem 2rem;
-    border: 1px solid #3d3d3d;
+    border: 1px solid var(--color-neutral-600);
+    /* Intentionally not --gradient-cta-button (#b388eb -> #d963e8): this
+       darker custom gradient keeps the same purple-to-magenta feel while
+       giving the white label text more contrast to sit on. */
     background: linear-gradient(to right, #9874c8, #b854c5);
-    font-family: "Iosevka", ui-monospace, "Cascadia Code", "JetBrains Mono", monospace;
-    font-weight: 700;
-    font-size: 1.5rem;
-    color: #ffffff;
+    color: var(--color-white);
     text-decoration: none;
     white-space: nowrap;
   }
@@ -156,7 +151,7 @@ const {
   .hire-me-cta__social-icon {
     width: 36px;
     height: 36px;
-    fill: #ffffff;
+    fill: var(--color-white);
   }
 
   .hire-me-cta__social-link:hover .hire-me-cta__social-icon {

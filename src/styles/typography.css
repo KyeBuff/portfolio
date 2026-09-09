@@ -92,8 +92,8 @@
 }
 
 /* Banner — availability banner headline. Same scale as .type-body/.type-label
-   but negative tracking, per Figma. Matches .hire-me-cta__message in
-   HireMeCta.astro (that copy is currently fixed-size; this is the fluid form). */
+   but negative tracking, per Figma. Used directly on .hire-me-cta__message in
+   HireMeCta.astro. */
 .type-banner {
   font-family: var(--font-mono);
   font-weight: var(--font-weight-bold);
@@ -103,8 +103,7 @@
 }
 
 /* Button — CTA button labels ("Submit", "Contact me"). No letter-spacing in
-   Figma. Matches .hire-me-cta__button in HireMeCta.astro (fixed-size there;
-   this is the fluid form). */
+   Figma. Used directly on .hire-me-cta__button in HireMeCta.astro. */
 .type-button {
   font-family: var(--font-mono);
   font-weight: var(--font-weight-bold);
