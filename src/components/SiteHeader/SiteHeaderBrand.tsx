@@ -8,13 +8,11 @@ export interface SiteHeaderBrandProps {
 export default function SiteHeaderBrand({ heroSelector }: SiteHeaderBrandProps) {
   const visible = useScrolledPast(heroSelector);
 
-  return (
+  return visible && (
     <a
       href="/"
-      class={`site-header__brand type-h5${visible ? " is-visible" : ""}`}
+      class={`site-header__brand type-display--gradient type-h5 is-visible`}
       aria-label="KB — back to top"
-      aria-hidden={!visible}
-      tabIndex={visible ? 0 : -1}
     >
       KB
     </a>

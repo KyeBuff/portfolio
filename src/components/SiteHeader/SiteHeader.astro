@@ -43,7 +43,11 @@ const navItems = [
       </ul>
     </nav>
 
-    <SiteHeaderCta client:load hireMeCtaSelector={hireMeCtaSelector} contactHref={contactHref} />
+    <SiteHeaderCta
+      client:load
+      hireMeCtaSelector={hireMeCtaSelector}
+      contactHref={contactHref}
+    />
   </div>
 </header>
 
@@ -56,7 +60,10 @@ const navItems = [
 
   if (header) {
     const setHeaderHeightVar = () => {
-      document.documentElement.style.setProperty("--site-header-height", `${header.offsetHeight}px`);
+      document.documentElement.style.setProperty(
+        "--site-header-height",
+        `${header.offsetHeight}px`,
+      );
     };
 
     setHeaderHeightVar();
@@ -79,10 +86,6 @@ const navItems = [
     scroll-padding-top: var(--site-header-height);
   }
 
-  :global(body) {
-    padding-top: var(--site-header-height);
-  }
-
   .site-header {
     position: fixed;
     top: 0;
@@ -90,7 +93,6 @@ const navItems = [
     z-index: 50;
     box-sizing: border-box;
     background: var(--color-white);
-    border-bottom: 1px solid var(--color-neutral-300);
   }
 
   .site-header * {
@@ -101,7 +103,6 @@ const navItems = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
     row-gap: 0.5rem;
     column-gap: 1rem;
     width: 100%;
@@ -174,6 +175,12 @@ const navItems = [
     pointer-events: none;
   }
 
+  @media screen and (max-width: 350px) {
+    :global(.site-header__brand) {
+      display: none;
+    }
+  }
+
   :global(.site-header__brand.is-visible) {
     opacity: 1;
     transform: translateY(0);
@@ -190,22 +197,28 @@ const navItems = [
   }
 
   :global(.site-header__cta) {
-    order: 2;
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0.5rem 1.5rem;
-    /* Same darker gradient as HireMeCta's button, kept for the same reason:
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    :global(.site-header__cta) {
+      order: 2;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.5rem 1.5rem;
+      /* Same darker gradient as HireMeCta's button, kept for the same reason:
        enough contrast for white label text (see HireMeCta.astro). */
-    background: linear-gradient(to right, #9874c8, #b854c5);
-    color: var(--color-white);
-    text-decoration: none;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateY(-4px);
-    pointer-events: none;
+      background: linear-gradient(to right, #9874c8, #b854c5);
+      color: var(--color-white);
+      text-decoration: none;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+    }
   }
 
   :global(.site-header__cta.is-visible) {
@@ -237,7 +250,10 @@ const navItems = [
     :global(.site-header__brand),
     :global(.site-header__cta),
     .site-header__nav-link {
-      transition: opacity 0.2s ease, transform 0.2s ease, color 0.15s ease;
+      transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        color 0.15s ease;
     }
   }
 </style>

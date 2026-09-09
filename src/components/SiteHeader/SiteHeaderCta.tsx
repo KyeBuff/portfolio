@@ -10,12 +10,10 @@ export interface SiteHeaderCtaProps {
 export default function SiteHeaderCta({ hireMeCtaSelector, contactHref }: SiteHeaderCtaProps) {
   const visible = useScrolledPast(hireMeCtaSelector);
 
-  return (
+  return visible && (
     <a
       href={`#${contactHref}`}
-      class={`site-header__cta type-button${visible ? " is-visible" : ""}`}
-      aria-hidden={!visible}
-      tabIndex={visible ? 0 : -1}
+      class={`site-header__cta type-button is-visible`}
     >
       Contact me
     </a>

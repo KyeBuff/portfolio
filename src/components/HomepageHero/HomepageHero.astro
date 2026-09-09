@@ -13,7 +13,9 @@ const { companyUrl = "https://lunar.build" } = Astro.props;
 <section id="homepage-hero" class="homepage-hero">
   <Container>
     <div class="homepage-hero__content">
-      <h1 class="homepage-hero__name type-display type-display--gradient">Kye Buffery</h1>
+      <h1 class="homepage-hero__name type-display type-display--gradient">
+        Kye Buffery
+      </h1>
 
       <p class="homepage-hero__role type-h4">Software Developer</p>
 
@@ -49,7 +51,7 @@ const { companyUrl = "https://lunar.build" } = Astro.props;
     width: 100%;
     text-align: center;
     overflow-wrap: break-word;
-    min-height: 100vh;
+    height: 100vh;
     box-sizing: border-box;
   }
 
@@ -82,7 +84,7 @@ const { companyUrl = "https://lunar.build" } = Astro.props;
   .homepage-hero__bio {
     display: flex;
     flex-direction: column;
-    gap: .25rem;
+    gap: 0.25rem;
     /* Same AA contrast fix as .homepage-hero__role, see comment there.
        Set here so it's inherited by both child <p> elements. */
     color: #1e1e1e;
