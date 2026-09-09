@@ -1,0 +1,160 @@
+/**
+ * Design tokens extracted from the Figma "Homepage" frame
+ * (https://www.figma.com/design/NzfqI3kyVnKlilYVDpOVgL/Portfolio?node-id=1-23).
+ *
+ * Colours are raw Figma values. Two components already ship AA-adjusted
+ * variants of some of these (see HomepageHero.astro and HireMeCta.astro) —
+ * that's intentional and documented there; this file is the source palette,
+ * not a mandate to re-point those components at it.
+ *
+ * Typography sizes are fluid: `clamp(mobile, preferred-vw, desktop)`, where
+ * `desktop` is the literal Figma value and the vw term is `desktop / 1440 * 100`
+ * (1440 = the frame width), so the size lands exactly on the Figma spec at a
+ * 1440px viewport and scales continuously down to the mobile minimum below
+ * that — covering phone and tablet widths without extra breakpoints.
+ */
+
+:root {
+  /* Brand */
+  --color-purple-500: #b388eb;
+  --color-magenta-500: #d963e8;
+  --color-blue-500: #3bacdc;
+  --color-cyan-400: #72ddf7;
+
+  /* Neutrals (dark -> light) */
+  --color-neutral-900: #202020;
+  --color-neutral-800: #282828;
+  --color-neutral-700: #3a3a3a;
+  --color-neutral-600: #3d3d3d;
+  --color-neutral-300: #d9d9d9;
+  --color-neutral-100: #eeeeee;
+  --color-white: #ffffff;
+
+  /* Gradients */
+  --gradient-hero-text: linear-gradient(to right, var(--color-blue-500), var(--color-magenta-500));
+  --gradient-cta-button: linear-gradient(to right, var(--color-purple-500), var(--color-magenta-500));
+  --gradient-panel: linear-gradient(146.48deg, var(--color-blue-500) 12.094%, var(--color-magenta-500) 71.105%);
+
+  /* Type */
+  --font-mono: "Iosevka", ui-monospace, "Cascadia Code", "JetBrains Mono", monospace;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+}
+
+/* ==========================================================================
+   Typography classes
+   ========================================================================== */
+
+/* Display — hero wordmark / footer wordmark. Figma 128px -> 40px mobile. */
+.type-display {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(2.5rem, 8.9vw, 8rem);
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+/* Gradient fill variant, e.g. the hero "KYE BUFFERY" wordmark. */
+.type-display--gradient {
+  background: var(--gradient-hero-text);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* H2 — big section headings (INTRODUCTION, TECH STACK, EXPERIENCE, TECH LEAD,
+   YOU'VE MADE IT THIS FAR). Figma 64px -> 32px mobile. */
+.type-h2 {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(2rem, 4.44vw, 4rem);
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+/* H3 — card headings (MID LEVEL / INSTRUCTOR / DEVELOPER "swoop" cards).
+   Figma 48px -> 24px mobile. */
+.type-h3 {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(1.5rem, 3.33vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+/* H4 — hero subtitle ("Software Developer"). Figma 40px -> 24px mobile.
+   Matches .homepage-hero__role in HomepageHero.astro. */
+.type-h4 {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(1.5rem, 2.78vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+
+/* H5 — nav wordmark ("KYE BUFFERY" in the header). Figma 36px -> 24px mobile. */
+.type-h5 {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-regular);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+/* H6 — career-ladder rungs (MID LEVEL / SENIOR / LEAD / TECH LEAD).
+   Figma 32px -> 20px mobile. */
+.type-h6 {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(1.25rem, 2.22vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+/* Body — running copy (intro paragraph, tech-stack list, card copy, timeline
+   entries, footer email, hero bio). Figma 24px -> 16px mobile. */
+.type-body {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-regular);
+  font-size: clamp(1rem, 1.667vw, 1.5rem);
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+}
+
+/* Label — bold uppercase micro-labels (EMAIL ADDRESS, MESSAGE, 2021 - CURRENT,
+   year ranges like "2020-2021"). Same scale as .type-body, bolded. */
+.type-label {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(1rem, 1.667vw, 1.5rem);
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Banner — availability banner headline. Same scale as .type-body/.type-label
+   but negative tracking, per Figma. Matches .hire-me-cta__message in
+   HireMeCta.astro (that copy is currently fixed-size; this is the fluid form). */
+.type-banner {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(1rem, 1.667vw, 1.5rem);
+  line-height: 1.4;
+  letter-spacing: -0.05em;
+}
+
+/* Button — CTA button labels ("Submit", "Contact me"). No letter-spacing in
+   Figma. Matches .hire-me-cta__button in HireMeCta.astro (fixed-size there;
+   this is the fluid form). */
+.type-button {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(1rem, 1.667vw, 1.5rem);
+  line-height: 1;
+  letter-spacing: normal;
+}
