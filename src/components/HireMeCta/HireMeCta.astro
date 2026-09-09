@@ -13,13 +13,20 @@ const {
 } = Astro.props;
 ---
 
-<div role="region" aria-labelledby="hire-me-cta-label" class="hire-me-cta" aria-label="Availability and contact">
+<div
+  role="region"
+  aria-labelledby="hire-me-cta-label"
+  class="hire-me-cta"
+  aria-label="Availability and contact"
+>
   <p id="hire-me-cta-label" class="hire-me-cta__message type-banner">
     I&rsquo;m available for freelance work and supporting open-source projects
   </p>
 
   <div class="hire-me-cta__actions">
-    <a class="hire-me-cta__button type-button" href={`#${contactHref}`}>Contact me</a>
+    <a class="hire-me-cta__button type-button" href={`#${contactHref}`}
+      >Contact me</a
+    >
 
     <nav class="hire-me-cta__socials" aria-label="Social links">
       <ul>
@@ -191,7 +198,9 @@ const {
   @media (prefers-reduced-motion: no-preference) {
     .hire-me-cta__button,
     .hire-me-cta__social-icon {
-      transition: background 0.15s ease, fill 0.15s ease;
+      transition:
+        background 0.15s ease,
+        fill 0.15s ease;
     }
   }
 </style>
