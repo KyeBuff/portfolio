@@ -1,4 +1,7 @@
 ---
+import HireMeCta from "../HireMeCta/HireMeCta.astro";
+import Container from "../Container/Container.astro";
+
 export interface Props {
   /** URL for the current employer link. */
   companyUrl?: string;
@@ -8,38 +11,42 @@ const { companyUrl = "https://lunar.build" } = Astro.props;
 ---
 
 <section class="homepage-hero">
-  <div class="homepage-hero__content">
-    <h1 class="homepage-hero__name type-display type-display--gradient">Kye Buffery</h1>
+  <Container>
+    <div class="homepage-hero__content">
+      <h1 class="homepage-hero__name type-display type-display--gradient">Kye Buffery</h1>
 
-    <p class="homepage-hero__role type-h4">Software Developer</p>
+      <p class="homepage-hero__role type-h4">Software Developer</p>
 
-    <div class="homepage-hero__bio type-body">
-      <p>9+ years building with Laravel and React.</p>
-      <p>
-        I am currently Technical Lead at <a
-          href={companyUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="homepage-hero__link"
-          >lunar.build<span class="homepage-hero__visually-hidden">
-            (opens in a new tab)</span
-          ></a
-        >.
-      </p>
+      <div class="homepage-hero__bio type-body">
+        <p>9+ years building with Laravel and React.</p>
+        <p>
+          I am currently Technical Lead at <a
+            href={companyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="homepage-hero__link"
+            >lunar.build<span class="homepage-hero__visually-hidden">
+              (opens in a new tab)</span
+            ></a
+          >.
+        </p>
+      </div>
     </div>
-  </div>
+  </Container>
+  <footer class="homepage-hero__footer">
+    <HireMeCta />
+  </footer>
 </section>
 
 <style>
   .homepage-hero {
     box-sizing: border-box;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     flex-direction: column;
     align-items: center;
     gap: 0.75rem;
     width: 100%;
-    padding: 3rem 1.5rem;
     text-align: center;
     overflow-wrap: break-word;
     min-height: 100vh;
@@ -55,7 +62,7 @@ const { companyUrl = "https://lunar.build" } = Astro.props;
     flex-direction: column;
     align-items: center;
     gap: 0.75rem;
-    margin-top: -4rem;
+    margin-top: max(4rem, 5vw);
   }
 
   .homepage-hero__name {
@@ -120,10 +127,8 @@ const { companyUrl = "https://lunar.build" } = Astro.props;
     border: 0;
   }
 
-  @media (min-width: 48rem) {
-    .homepage-hero {
-      padding: 4rem 2rem;
-    }
+  .homepage-hero__footer {
+    width: 100%;
   }
 
   @media (prefers-reduced-motion: no-preference) {

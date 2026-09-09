@@ -13,8 +13,8 @@ const {
 } = Astro.props;
 ---
 
-<section class="hire-me-cta" aria-label="Availability and contact">
-  <p class="hire-me-cta__message type-banner">
+<div role="region" aria-labelledby="hire-me-cta-label" class="hire-me-cta" aria-label="Availability and contact">
+  <p id="hire-me-cta-label" class="hire-me-cta__message type-banner">
     I&rsquo;m available for freelance work and supporting open-source projects
   </p>
 
@@ -70,7 +70,7 @@ const {
       </ul>
     </nav>
   </div>
-</section>
+</div>
 
 <style>
   .hire-me-cta {
@@ -83,7 +83,7 @@ const {
     width: 100%;
     padding: 1.5rem 2rem;
     background: var(--color-neutral-700);
-    border-bottom: 6px solid var(--accent);
+    border-top: 6px solid var(--accent);
   }
 
   .hire-me-cta * {
@@ -92,9 +92,9 @@ const {
 
   .hire-me-cta__message {
     margin: 0;
-    max-width: 60ch;
     color: var(--color-neutral-100);
     overflow-wrap: break-word;
+    text-align: left;
   }
 
   .hire-me-cta__actions {

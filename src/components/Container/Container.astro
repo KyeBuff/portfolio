@@ -1,0 +1,33 @@
+---
+import HireMeCta from "../HireMeCta/HireMeCta.astro";
+
+export interface Props {
+  /** URL for the current employer link. */
+  className?: string;
+}
+
+const { className = "" } = Astro.props;
+---
+
+<div class={`container ${className}`}>
+      <slot />  <!-- children will go here -->
+</div>
+
+<style>
+    .container {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 3rem 1.5rem;
+    }
+
+    @media (min-width: 48rem) {
+        .container {
+            padding: 4rem 2rem;
+            max-width: 1280px;
+        }
+    }   
+
+    .container * {
+        box-sizing: border-box;
+    }
+</style>
