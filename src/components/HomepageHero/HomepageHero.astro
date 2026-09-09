@@ -61,35 +61,28 @@ const { companyUrl = "https://lunar.build" } = Astro.props;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.75rem;
     margin-top: max(4rem, 5vw);
   }
 
+  @media (min-width: 48rem) {
+    .homepage-hero__content {
+      margin-top: 0;
+    }
+  }
+
   .homepage-hero__name {
-    margin: 0;
-    /* Content stays natural-case ("Kye Buffery") for a sane accessible name;
-       the Figma design's all-caps styling (applied by .type-display) is
-       visually only applied via text-transform. */
-    /* Personal name wordmark: treated as a logotype, so it is exempt from the
-       WCAG 1.4.3 text-contrast requirement (the gradient from
-       .type-display--gradient is decorative branding, not a
-       contrast-critical reading surface). */
+    margin-bottom: 0.5rem;
   }
 
   .homepage-hero__role {
-    margin: 0;
-    /* Figma specifies #3d3d3d here, but that renders at roughly 1.5:1 against
-       this section's #1e1e1e background - well under the WCAG AA 3:1 minimum
-       for large text. Lightened to #1e1e1e (~4.8:1) to meet AA while keeping
-       the same muted, secondary feel. */
-    color: #1e1e1e;
+    margin: 0 0 max(1.5rem, 2vw);
+    color: var(--color-neutral-800);
   }
 
   .homepage-hero__bio {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
-    max-width: 36.25rem;
+    gap: .25rem;
     /* Same AA contrast fix as .homepage-hero__role, see comment there.
        Set here so it's inherited by both child <p> elements. */
     color: #1e1e1e;
