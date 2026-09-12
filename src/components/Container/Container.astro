@@ -10,24 +10,26 @@ const { className = "" } = Astro.props;
 ---
 
 <div class={`container ${className}`}>
-      <slot />  <!-- children will go here -->
+  <slot />
+  <!-- children will go here -->
 </div>
 
 <style>
+  .container {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 3rem clamp(2.5rem, 10vw, 3rem);
+  }
+
+  @media (min-width: 48rem) {
     .container {
-        box-sizing: border-box;
-        width: 100%;
-        padding: 3rem 1.5rem;
+      padding: 4rem clamp(2.5rem, 10vw, 3rem);
+      max-width: 72rem;
+      margin: 0 auto;
     }
+  }
 
-    @media (min-width: 48rem) {
-        .container {
-            padding: 4rem 2rem;
-            max-width: 1280px;
-        }
-    }   
-
-    .container * {
-        box-sizing: border-box;
-    }
+  .container * {
+    box-sizing: border-box;
+  }
 </style>
