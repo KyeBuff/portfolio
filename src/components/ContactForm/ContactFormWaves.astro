@@ -1,0 +1,48 @@
+---
+import { SPARKLE_PATH } from "./sparkle-path";
+
+export interface Props {
+  /** Number of sparkle icons in this row. */
+  count: number;
+  /** Controls the row's width/inset -- matches the two staggered widths in Figma. */
+  variant?: "wide" | "narrow";
+}
+
+const { count, variant = "wide" } = Astro.props;
+---
+
+<div class={`contact-form-waves__row contact-form-waves__row--${variant}`}>
+  {
+    Array.from({ length: count }).map((_, index) => (
+      <svg
+        class="contact-form-waves__icon"
+        viewBox="0 0 45 31"
+        focusable="false"
+        data-index={index}
+      >
+        <path d={SPARKLE_PATH} fill="currentColor" />
+      </svg>
+    ))
+  }
+</div>
+
+<style>
+  .contact-form-waves__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .contact-form-waves__row--narrow {
+    width: 92%;
+    margin: 0.375rem auto 0;
+  }
+
+  .contact-form-waves__icon {
+    width: clamp(0.875rem, 3.2vw, 1.75rem);
+    height: auto;
+    aspect-ratio: 45 / 31;
+    flex-shrink: 0;
+  }
+</style>
