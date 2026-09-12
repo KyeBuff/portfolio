@@ -1,0 +1,145 @@
+---
+import Container from "../Container/Container.astro";
+
+export interface Role {
+  /** Employment year range, e.g. "2020-2021". */
+  years: string;
+  /** Job title for the role, e.g. "Mid Level". */
+  title: string;
+  /**
+   * Role description.
+   *
+   * PLACEHOLDER: real copy for these roles isn't available yet, so this
+   * defaults to lorem ipsum (per Figma). Replace `DEFAULT_ROLES` below (or
+   * pass a `roles` prop) with the real descriptions before launch.
+   */
+  description: string;
+}
+
+export interface Props {
+  /** Earlier roles to render, left to right, oldest layout order as designed. */
+  roles?: Role[];
+}
+
+/**
+ * PLACEHOLDER COPY — pending real content, see Trello card:
+ * https://trello.com/c/JDrZvxiS/26-build-experience-other-roles
+ */
+const PLACEHOLDER_DESCRIPTION =
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.";
+
+const DEFAULT_ROLES: Role[] = [
+  {
+    years: "2020-2021",
+    title: "Mid Level",
+    description: PLACEHOLDER_DESCRIPTION,
+  },
+  {
+    years: "2017-2020",
+    title: "Instructor",
+    description: PLACEHOLDER_DESCRIPTION,
+  },
+  {
+    years: "2017-2020",
+    title: "Developer",
+    description: PLACEHOLDER_DESCRIPTION,
+  },
+];
+
+const { roles = DEFAULT_ROLES } = Astro.props;
+---
+
+<section
+  id="experience-other-roles"
+  class="experience-other-roles"
+  aria-label="Other roles"
+>
+  <Container className="experience-other-roles__container">
+    <ul class="experience-other-roles__list">
+      {
+        roles.map((role) => (
+          <li class="experience-other-roles__card">
+            <p class="experience-other-roles__years type-label">
+              {role.years}
+            </p>
+            <h3 class="experience-other-roles__title type-h3">
+              {role.title}
+            </h3>
+            <svg
+              class="experience-other-roles__swoop"
+              viewBox="0 0 116 20.1367"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M0 14.1177H3.35611C3.35611 15.8204 5.77775 17.0171 9.22754 17.0171C12.6773 17.0171 15.099 15.818 15.099 14.1177C15.099 8.72407 0.480113 14.8367 0.480113 5.75205C0.480113 2.37253 4.09853 6.42072e-05 9.22754 6.42072e-05C14.0685 6.42072e-05 17.4949 2.37253 17.4949 5.75205H14.1387C14.1387 4.21803 12.1012 3.11494 9.2252 3.11494C6.06113 3.11494 3.83388 4.21803 3.83388 5.75205C3.83388 11.0497 18.4527 5.12908 18.4527 14.1177C18.4527 17.6425 14.6423 20.1344 9.2252 20.1344C3.80812 20.1344 0 17.6448 0 14.1177Z" />
+              <path d="M20.3919 0.480087H23.9377L28.6592 15.8952L33.3573 0.480087H36.9031L41.6012 15.8952L46.3227 0.480087H49.8685L43.3975 19.6565H39.8025L35.1302 5.80115L30.4579 19.6565H26.8629L20.3919 0.480087Z" />
+              <path d="M109.049 9.18301C111.133 9.18301 112.62 8.00967 112.62 6.33044C112.62 4.773 111.04 3.66991 108.81 3.66991H101.381V9.18301H109.051H109.049ZM98.025 0.480087H108.81C113.028 0.480087 116 2.90173 116 6.3281C116 9.75447 113.173 12.3682 109.145 12.3682H101.379V19.6542H98.0227V0.480087H98.025Z" />
+              <path d="M84.8817 0.0233664C79.3287 0.0233664 74.8274 4.52472 74.8274 10.08C74.8274 15.6352 79.3287 20.1366 84.8817 20.1366C90.4346 20.1366 94.9359 15.6352 94.9359 10.08C94.9359 4.52472 90.4346 0.0233664 84.8817 0.0233664ZM84.8817 3.16401C88.6945 3.16401 91.7953 6.26484 91.7953 10.0776C91.7953 13.8904 88.6945 16.9913 84.8817 16.9913C81.0689 16.9913 77.968 13.8904 77.968 10.0776C77.968 6.26484 81.0689 3.16401 84.8817 3.16401Z" />
+              <path d="M61.684 0.0233664C56.1311 0.0233664 51.6297 4.52472 51.6297 10.08C51.6297 15.6352 56.1311 20.1366 61.684 20.1366C67.2369 20.1366 71.7383 15.6352 71.7383 10.08C71.7383 4.52472 67.2369 0.0233664 61.684 0.0233664ZM61.684 3.16401C65.4968 3.16401 68.5976 6.26484 68.5976 10.0776C68.5976 13.8904 65.4968 16.9913 61.684 16.9913C57.8712 16.9913 54.7704 13.8904 54.7704 10.0776C54.7704 6.26484 57.8712 3.16401 61.684 3.16401Z" />
+              <path d="M61.684 10.0987H55.2575L60.2858 11.4571L61.6816 16.5252H61.684L63.0798 11.4571L61.684 10.0987Z" />
+              <path d="M63.0798 6.74039L61.684 1.66992H61.6817L60.2858 6.74039L61.6817 8.09641H68.1058L63.0798 6.74039Z" />
+            </svg>
+            <p class="experience-other-roles__description type-body">
+              {role.description}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>
+
+<style>
+  .experience-other-roles {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .experience-other-roles * {
+    box-sizing: border-box;
+  }
+
+  .experience-other-roles__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .experience-other-roles__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .experience-other-roles__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .experience-other-roles__years {
+    margin: 0;
+    color: var(--color-neutral-900);
+  }
+
+  .experience-other-roles__title {
+    margin: 0;
+    color: var(--color-neutral-600);
+  }
+
+  .experience-other-roles__swoop {
+    width: 7.25rem;
+    height: auto;
+    fill: var(--color-neutral-600);
+  }
+
+  .experience-other-roles__description {
+    margin: 0;
+    color: var(--color-neutral-900);
+    overflow-wrap: break-word;
+  }
+</style>
