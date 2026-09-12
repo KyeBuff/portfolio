@@ -1,0 +1,389 @@
+---
+import Container from "../Container/Container.astro";
+
+export interface Props {
+  /** URL for the current employer link. */
+  companyUrl?: string;
+  /** Employer name, used for the company-logo alt text and the ladder's accessible label. */
+  companyName?: string;
+}
+
+const { companyUrl = "https://lunar.build", companyName = "lunar.build" } =
+  Astro.props;
+
+const rungs = ["Mid Level", "Senior", "Lead", "Tech Lead"];
+
+// Interleave the career-ladder rungs with connector arrows so the template
+// doesn't need to branch on index while mapping.
+const ladder = rungs.flatMap((label, index) => {
+  const rung = {
+    kind: "rung" as const,
+    label,
+    isCurrent: index === rungs.length - 1,
+  };
+  return index < rungs.length - 1
+    ? [rung, { kind: "connector" as const }]
+    : [rung];
+});
+
+const projects = [
+  {
+    year: "2026",
+    description:
+      "led the rebuild of a WCAG 2.2 AA journey planner, built with a Next.js frontend backed by a Laravel orchestration API.",
+  },
+  {
+    year: "2025",
+    description:
+      "developed a global newsroom verification platform, built with the TALL stack, Laravel, Redis and websockets.",
+  },
+  {
+    year: "2024",
+    description: "created a Laravel-backed student placement platform.",
+  },
+];
+
+const clients = [
+  {
+    src: "/images/experience/associated-press.png",
+    alt: "Associated Press",
+    width: 292,
+    height: 52,
+  },
+  { src: "/images/experience/west.svg", alt: "West", width: 161, height: 38 },
+  {
+    src: "/images/experience/verne-global.svg",
+    alt: "Verne Global",
+    width: 216,
+    height: 52,
+  },
+];
+---
+
+<section id="experience" class="experience" aria-labelledby="experience-heading">
+  <Container className="experience__container">
+    <div class="experience__intro">
+      <h2 id="experience-heading" class="experience__heading type-h2">
+        Experience
+      </h2>
+      <p class="experience__period type-label">2021&ndash;Current</p>
+    </div>
+
+    <div class="experience__panel">
+      <div class="experience__role">
+        <img
+          class="experience__astronaut"
+          src="/images/experience/astronaut.svg"
+          alt=""
+          width="135"
+          height="135"
+          loading="lazy"
+        />
+
+        <h3 class="experience__role-title type-h2">Tech Lead</h3>
+
+        <a
+          class="experience__company"
+          href={companyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            class="experience__company-logo"
+            src="/images/experience/lunar-logo.svg"
+            alt={companyName}
+            width="125"
+            height="21"
+          />
+          <span class="experience__visually-hidden"
+            >(opens in a new tab)</span
+          >
+        </a>
+      </div>
+
+      <div class="experience__timeline type-body">
+        {
+          projects.map((project) => (
+            <p>
+              <span class="type-label experience__timeline-year">
+                {project.year}
+              </span>{" "}
+              {project.description}
+            </p>
+          ))
+        }
+      </div>
+
+      <ol
+        class="experience__ladder"
+        aria-label={`Career progression at ${companyName}`}
+      >
+        {
+          ladder.map((entry) =>
+            entry.kind === "rung" ? (
+              <li
+                class="experience__rung type-h6"
+                aria-current={entry.isCurrent ? "step" : undefined}
+              >
+                {entry.label}
+                {entry.isCurrent && (
+                  <span class="experience__visually-hidden">
+                    {" "}
+                    (current role)
+                  </span>
+                )}
+              </li>
+            ) : (
+              <li class="experience__connector" aria-hidden="true">
+                <svg
+                  class="experience__connector-icon"
+                  viewBox="0 0 52 15"
+                  focusable="false"
+                >
+                  <path
+                    d="M51.7071 8.07107C52.0976 7.68054 52.0976 7.04738 51.7071 6.65685L45.3431 0.292893C44.9526 -0.097631 44.3195 -0.097631 43.9289 0.292893C43.5384 0.683418 43.5384 1.31658 43.9289 1.70711L49.5858 7.36396L43.9289 13.0208C43.5384 13.4113 43.5384 14.0445 43.9289 14.435C44.3195 14.8256 44.9526 14.8256 45.3431 14.435L51.7071 8.07107ZM0 7.36396V8.36396H51V7.36396V6.36396H0V7.36396Z"
+                  />
+                </svg>
+              </li>
+            ),
+          )
+        }
+      </ol>
+
+      <ul class="experience__clients" aria-label="Selected clients">
+        {
+          clients.map((client) => (
+            <li>
+              <img
+                src={client.src}
+                alt={client.alt}
+                width={client.width}
+                height={client.height}
+                loading="lazy"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .experience {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .experience * {
+    box-sizing: border-box;
+  }
+
+  :global(.experience__container) {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .experience__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .experience__heading {
+    margin: 0;
+    /* Figma: "EXPERIENCE" uses a lighter neutral than the role heading below,
+       since it sits on the page's white background rather than the gradient
+       panel. */
+    color: var(--color-neutral-600);
+  }
+
+  .experience__period {
+    margin: 0;
+    color: var(--color-neutral-900);
+  }
+
+  .experience__panel {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "role"
+      "timeline"
+      "ladder"
+      "clients";
+    gap: 2.5rem;
+    padding: 2.5rem 1.5rem;
+    background: var(--gradient-panel);
+  }
+
+  .experience__role {
+    grid-area: role;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .experience__astronaut {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .experience__role-title {
+    margin: 0;
+    color: var(--color-neutral-900);
+  }
+
+  .experience__company {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem;
+  }
+
+  .experience__company:focus-visible {
+    outline: 3px solid var(--color-cyan-400);
+    outline-offset: 3px;
+  }
+
+  .experience__company-logo {
+    height: 1.25rem;
+    width: auto;
+  }
+
+  .experience__visually-hidden {
+    /* Visually hidden but readable by assistive tech, matching
+       HireMeCta.astro's social-link labels. */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .experience__timeline {
+    grid-area: timeline;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin: 0;
+    /* Figma specs this copy in plain white directly on the blue -> magenta
+       gradient (var(--gradient-panel)). White text on the lighter half of
+       that gradient measures ~2.6:1-3:1, short of the 4.5:1 WCAG 2.2 AA
+       floor for this text size/weight. A dark scrim behind the copy keeps
+       the gradient visible while pushing contrast to ~9:1 at both ends. */
+    background: rgba(0, 0, 0, 0.55);
+    padding: 1.5rem;
+    color: var(--color-white);
+    overflow-wrap: break-word;
+  }
+
+  .experience__timeline p {
+    margin: 0;
+  }
+
+  .experience__timeline-year {
+    /* Also part of the AA fix above: the Figma-spec #202020 year label
+       would be nearly invisible on the dark scrim, so it's swapped for the
+       site's existing cyan accent (used elsewhere as a highlight, e.g.
+       HireMeCta's top border) which keeps the bold "year" emphasis and
+       comfortably clears AA against the scrim. */
+    color: var(--color-cyan-400);
+  }
+
+  .experience__ladder {
+    grid-area: ladder;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .experience__rung {
+    margin: 0;
+    color: var(--color-neutral-900);
+    text-align: center;
+  }
+
+  .experience__connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .experience__connector-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    transform: rotate(90deg);
+    fill: var(--color-neutral-900);
+  }
+
+  .experience__clients {
+    grid-area: clients;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem 3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .experience__clients img {
+    display: block;
+    height: 2rem;
+    width: auto;
+    max-width: 100%;
+  }
+
+  @media (min-width: 48rem) {
+    .experience__panel {
+      padding: 3rem 2rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .experience__intro {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .experience__panel {
+      grid-template-columns: minmax(14rem, 1fr) minmax(0, 1.6fr) auto;
+      grid-template-areas:
+        "role timeline ladder"
+        "clients clients clients";
+      align-items: start;
+      padding: 3.5rem 3rem;
+      gap: 2.5rem 3rem;
+    }
+
+    .experience__role {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .experience__clients {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .experience__company:focus-visible {
+      transition: outline-offset 0.1s ease;
+    }
+  }
+</style>
