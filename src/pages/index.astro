@@ -2,6 +2,7 @@
 import "../styles/main.css";
 import SiteHeader from "../components/SiteHeader/SiteHeader.astro";
 import HomepageHero from "../components/HomepageHero/HomepageHero.astro";
+import ExperienceOtherRoles from "../components/ExperienceOtherRoles/ExperienceOtherRoles.astro";
 ---
 
 <html lang="en">
@@ -16,6 +17,9 @@ import HomepageHero from "../components/HomepageHero/HomepageHero.astro";
   <body>
     <SiteHeader />
     <HomepageHero />
+    <!-- "Experience - primary role" section (sibling ticket) belongs here,
+         directly before "Experience - other roles". -->
+    <ExperienceOtherRoles />
     <div style="height: 200vh;"></div>
   </body>
 </html>
