@@ -1,0 +1,145 @@
+---
+import Container from "../Container/Container.astro";
+
+export interface TechStackCategory {
+  /** Category name, e.g. "Frontend". Rendered uppercase via .type-label. */
+  label: string;
+  /** Technologies/tools in this category, rendered as a comma-separated list. */
+  items: string[];
+}
+
+export interface Props {
+  /** Category groups rendered under the heading. Defaults to the current stack per the Figma spec. */
+  categories?: TechStackCategory[];
+  /** Footnote clarifying the list is illustrative, not exhaustive. */
+  footnote?: string;
+}
+
+const {
+  categories = [
+    {
+      label: "Frontend",
+      items: ["TypeScript", "React", "Next.js", "CSS modules"],
+    },
+    { label: "Backend", items: ["Node.js", "PHP", "MySQL", "PostgreSQL"] },
+    { label: "CMS", items: ["Directus", "WordPress"] },
+    {
+      label: "AI",
+      items: ["Claude", "multi-agent", "worktrees", "sandboxed", "Copilot"],
+    },
+    { label: "Tooling", items: ["Vite", "Docker"] },
+  ],
+  footnote = "I have experience with a much wider range of tech, the above is illustrative of what I’m working with at the moment.",
+} = Astro.props;
+---
+
+<section id="tech-stack" class="tech-stack">
+  <Container className="tech-stack__container">
+    <div class="tech-stack__heading">
+      <img
+        class="tech-stack__icon"
+        src="/svgs/tech-stack-icon.svg"
+        alt=""
+        aria-hidden="true"
+      />
+
+      <h2 id="tech-stack-title" class="tech-stack__title type-h2">
+        Tech Stack
+      </h2>
+    </div>
+
+    <ul class="tech-stack__categories">
+      {
+        categories.map((category) => (
+          <li class="tech-stack__category">
+            <strong class="tech-stack__label type-label">
+              {category.label}
+            </strong>
+            <p class="tech-stack__items type-body">
+              {category.items.join(", ")}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="tech-stack__footnote type-body">{footnote}</p>
+  </Container>
+</section>
+
+<style>
+  .tech-stack {
+    box-sizing: border-box;
+    width: 100%;
+    background: var(--color-white);
+  }
+
+  .tech-stack * {
+    box-sizing: border-box;
+  }
+
+  :global(.tech-stack__container) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tech-stack__heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 2.5rem;
+    text-align: center;
+  }
+
+  .tech-stack__icon {
+    width: clamp(2.75rem, 5.5vw, 5.375rem);
+    height: auto;
+  }
+
+  .tech-stack__title {
+    margin: 0;
+    color: var(--color-neutral-600);
+  }
+
+  .tech-stack__categories {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 50rem;
+    margin: 0;
+  }
+
+  .tech-stack__category {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .tech-stack__label {
+    margin: 0;
+    color: var(--color-neutral-900);
+  }
+
+  .tech-stack__items {
+    margin: 0;
+    color: var(--color-neutral-900);
+    overflow-wrap: break-word;
+  }
+
+  .tech-stack__footnote {
+    margin: 2rem 0 0;
+    width: 100%;
+    max-width: 50rem;
+    color: var(--color-neutral-900);
+  }
+
+  @media (min-width: 48rem) {
+    .tech-stack__heading {
+      gap: 0.75rem;
+      margin-bottom: 3rem;
+    }
+  }
+</style>
