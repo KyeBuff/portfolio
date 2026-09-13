@@ -228,9 +228,21 @@ const clients = [
     text-align: center;
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 64rem) {
+    /* Figma: the astronaut sits beside "TECH LEAD" (not stacked above it),
+       and the company logo sits on its own line underneath, left-aligned —
+       not all three squeezed into a single row, which was overflowing the
+       role column and overlapping the timeline panel next to it. */
     .experience__role {
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: max-content auto;
+      grid-template-areas:
+        "title astronaut"
+        "company astronaut";
+      column-gap: 1.5rem;
+      row-gap: 0.75rem;
+      align-items: center;
+      justify-items: start;
     }
   }
 
@@ -239,9 +251,23 @@ const clients = [
     height: 6rem;
   }
 
+  @media (min-width: 64rem) {
+    .experience__astronaut {
+      grid-area: astronaut;
+      width: 8rem;
+      height: 8rem;
+    }
+  }
+
   .experience__role-title {
     margin: 0;
     color: var(--color-neutral-900);
+  }
+
+  @media (min-width: 64rem) {
+    .experience__role-title {
+      grid-area: title;
+    }
   }
 
   .experience__company {
@@ -249,6 +275,13 @@ const clients = [
     align-items: center;
     min-height: 44px;
     padding: 0.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .experience__company {
+      grid-area: company;
+      margin-left: -0.5rem;
+    }
   }
 
   .experience__company:focus-visible {
@@ -316,9 +349,11 @@ const clients = [
     list-style: none;
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 64rem) {
     .experience__ladder {
       flex-direction: column;
+      grid-column: 2 / 3;
+      grid-row: 1 / 4;
     }
   }
 
@@ -340,7 +375,7 @@ const clients = [
     fill: var(--color-neutral-900);
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 64rem) {
     .experience__connector-icon {
       transform: rotate(90deg);
     }
@@ -365,7 +400,7 @@ const clients = [
     max-width: 100%;
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 64rem) {
     .experience__panel {
       padding: 3rem 2rem;
     }
@@ -380,17 +415,14 @@ const clients = [
     }
 
     .experience__panel {
-      grid-template-columns: minmax(14rem, 1fr) minmax(0, 1.6fr) auto;
-      grid-template-areas:
-        "role timeline ladder"
-        "clients clients clients";
+      grid-template-columns: 1fr 18rem;
+      grid-template-rows: auto;
       align-items: start;
       padding: 3.5rem 3rem;
       gap: 2.5rem 3rem;
     }
 
     .experience__role {
-      align-items: flex-start;
       text-align: left;
     }
 
