@@ -5,8 +5,16 @@ import { hero } from '../../data/site';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <!-- Marks where the head sits; its role and label are switched on once the 3D head has loaded. -->
-  <div class="hero__stage" data-head-box role="img" aria-label={hero.headLabel} aria-hidden="true"></div>
+  <!-- Marks where the head sits. Once the 3D head has loaded, clicking it plays or pauses its animation. -->
+  <button
+    type="button"
+    class="hero__stage"
+    data-head-box
+    aria-label={`${hero.headLabel}: pause animation`}
+    aria-hidden="true"
+    tabindex="-1"
+    disabled
+  ></button>
   <HeadScene />
   <Container className="hero__content">
     <h1 id="hero-title" class="hero__title type-display">
@@ -20,7 +28,7 @@ import { hero } from '../../data/site';
       {hero.headline.after}
     </h1>
     <p class="hero__intro type-lead">{hero.intro}</p>
-    <div class="hero__ctas">
+    <div class="hero__ctas" data-head-look>
       <a href={hero.primaryCta.href} class="btn btn--accent">
         {hero.primaryCta.label}
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -45,6 +53,15 @@ import { hero } from '../../data/site';
     width: 44%;
     min-width: 22.5rem;
     height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+
+  .hero__stage:not(:disabled):focus-visible {
+    outline-offset: -4px;
   }
 
   :global(.hero__content) {

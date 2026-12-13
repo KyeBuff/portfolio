@@ -2,13 +2,11 @@
 import { site, nav, blogNavItem } from '../../data/site';
 
 export interface Props {
-  /** Render the "Pause motion" button (pages with the 3D head). */
-  hasMotion?: boolean;
   /** href of the nav item for the current page, e.g. "/blog/". */
   current?: string;
 }
 
-const { hasMotion = false, current } = Astro.props;
+const { current } = Astro.props;
 const items = site.showBlogInNav ? [...nav.slice(0, 2), blogNavItem, ...nav.slice(2)] : nav;
 ---
 
@@ -19,7 +17,23 @@ const items = site.showBlogInNav ? [...nav.slice(0, 2), blogNavItem, ...nav.slic
       <span class="site-header__head-slot" data-head-slot aria-hidden="true"></span>
       {site.name}
     </a>
-    <nav class="site-header__nav" aria-label="Main">
+    <!-- Small screens only: shown once the script below runs, so without JS the menu just stays open. -->
+    <button
+      type="button"
+      class="site-header__toggle"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      data-menu-toggle
+      hidden
+    >
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path class="site-header__toggle-top" d="M4 7h16" />
+        <path class="site-header__toggle-mid" d="M4 12h16" />
+        <path class="site-header__toggle-bottom" d="M4 17h16" />
+      </svg>
+      <span class="visually-hidden">Menu</span>
+    </button>
+    <nav class="site-header__nav" id="site-menu" aria-label="Main" data-head-look>
       <ul>
         {
           items.map((item) => (
@@ -31,19 +45,34 @@ const items = site.showBlogInNav ? [...nav.slice(0, 2), blogNavItem, ...nav.slic
           ))
         }
       </ul>
-      {
-        hasMotion && (
-          <button type="button" class="site-header__motion" data-motion-toggle>
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <path d="M9 6v12M15 6v12" />
-            </svg>
-            <span class="site-header__motion-label" data-motion-label>Pause motion</span>
-          </button>
-        )
-      }
     </nav>
   </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = header?.querySelector<HTMLElement>('#site-menu');
+  if (header && toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      header.toggleAttribute('data-menu-open', open);
+    };
+    toggle.hidden = false;
+    header.setAttribute('data-menu-ready', '');
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    // Following a link (often an in-page anchor) closes the menu.
+    menu.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) setOpen(false);
+    });
+    header.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>
 
 <style>
   .site-header {
@@ -118,23 +147,8 @@ const items = site.showBlogInNav ? [...nav.slice(0, 2), blogNavItem, ...nav.slic
     border-bottom-color: var(--color-ink-900);
   }
 
-  .site-header__motion {
-    min-height: 2.75rem;
-    padding: 0 1.125rem;
-    border-radius: var(--radius-pill);
-    border: 2px solid var(--color-ink-900);
-    background: transparent;
-    color: var(--color-ink-900);
-    font: 500 0.9375rem/1 var(--font-sans);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .site-header__motion:hover {
-    background: var(--color-ink-900);
-    color: var(--color-white);
+  .site-header__toggle {
+    display: none;
   }
 
   @media (max-width: 40rem) {
@@ -149,8 +163,6 @@ const items = site.showBlogInNav ? [...nav.slice(0, 2), blogNavItem, ...nav.slic
 
     .site-header__nav {
       width: 100%;
-      justify-content: space-between;
-      gap: 0.75rem;
       font-size: 1rem;
     }
 
@@ -158,20 +170,68 @@ const items = site.showBlogInNav ? [...nav.slice(0, 2), blogNavItem, ...nav.slic
       gap: 1rem;
     }
 
-    /* Icon-only on small screens; the label stays for screen readers. */
-    .site-header__motion {
-      width: 2.75rem;
-      padding: 0;
+    /* With JS, the links collapse behind the toggle and open as an accordion under the header row. */
+    [data-menu-ready] .site-header__toggle {
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-left: auto;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--color-ink-900);
+      cursor: pointer;
     }
 
-    .site-header__motion-label {
+    [data-menu-ready] .site-header__toggle path {
+      transform-origin: 12px 12px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    [data-menu-open] .site-header__toggle-top {
+      transform: translateY(5px) rotate(45deg);
+    }
+
+    [data-menu-open] .site-header__toggle-mid {
+      opacity: 0;
+    }
+
+    [data-menu-open] .site-header__toggle-bottom {
+      transform: translateY(-5px) rotate(-45deg);
+    }
+
+    [data-menu-ready] .site-header__nav {
+      display: none;
+    }
+
+    [data-menu-open] .site-header__nav {
+      display: grid;
+      grid-template-rows: 1fr;
       position: absolute;
-      width: 1px;
-      height: 1px;
+      z-index: 20;
+      right: 0;
+      left: 0;
+      padding: .5rem 1.25rem;
+      top: 4rem;
+      background-color: var(--color-stone-100);
+    }
+
+    [data-menu-ready] .site-header__nav ul {
+      min-height: 0;
       overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 1rem;
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header__toggle path,
+    .site-header__nav {
+      transition: none !important;
     }
   }
 </style>

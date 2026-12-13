@@ -15,14 +15,13 @@ interface Placement {
 /**
  * Draws the cartoon head on one fixed, see-through layer over the page.
  * It sits in the hero, then glides into the header beside the name as the
- * top of the viewport reaches it. Respects "Pause motion" and reduced motion.
+ * top of the viewport reaches it. Clicking the head plays or pauses it; reduced
+ * motion starts it paused.
  */
 export function startHeadScene(): void {
   const canvas = document.querySelector<HTMLCanvasElement>('[data-head-canvas]');
   const heroBox = document.querySelector<HTMLElement>('[data-head-box]');
   const slot = document.querySelector<HTMLElement>('[data-head-slot]');
-  const toggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
-  const toggleLabel = toggle?.querySelector<HTMLElement>('[data-motion-label]');
   if (!canvas || !heroBox) return;
 
   let renderer: WebGLRenderer;
@@ -54,11 +53,15 @@ export function startHeadScene(): void {
   const kye = makeKye();
   group.add(kye);
   const head = kye.userData.head as Group;
-  heroBox.setAttribute('aria-hidden', 'false');
+  // The head is the play/pause control, so it is only exposed once it can be seen.
+  const headLabel = heroBox.getAttribute('aria-label')?.replace(/: pause animation$/, '') ?? 'Kye';
+  if (heroBox instanceof HTMLButtonElement) heroBox.disabled = false;
+  heroBox.removeAttribute('tabindex');
+  heroBox.removeAttribute('aria-hidden');
 
   let t = 0;
   let px = 0;
-  let py = 0;
+  let py = 0.04;
   let tx = 0;
   let ty = 0;
   let raf = 0;
@@ -110,16 +113,46 @@ export function startHeadScene(): void {
     renderer.render(scene, camera);
   };
 
+  // What the head looks at instead of idly following the pointer: a hovered or
+  // focused menu item, or straight up while the mobile menu is open above it.
+  const header = slot?.closest('header');
+  let lookAt: Element | null = null;
+  let hovered: Element | null = null;
+  let focused: Element | null = null;
+  let menuOpen = false;
+  let attention = 0; // eases to 1 while the head is looking at something
+
+  const gazeTarget = (): { yaw: number; pitch: number } | null => {
+    if (menuOpen) return { yaw: 0, pitch: -0.45 };
+    if (!lookAt) return null;
+    const pl = placement();
+    if (!pl) return null;
+    const cr = canvas.getBoundingClientRect();
+    const k = cr.width && canvas.clientWidth ? cr.width / canvas.clientWidth : 1;
+    const r = lookAt.getBoundingClientRect();
+    const dx = (r.left + r.width / 2 - cr.left) / k - pl.cx;
+    const dy = (r.top + r.height / 2 - cr.top) / k - pl.cy;
+    const depth = 450; // px: how far in front of the screen the head "stands"
+    return {
+      yaw: Math.max(-0.8, Math.min(0.8, Math.atan2(dx, depth))),
+      pitch: Math.max(-0.45, Math.min(0.45, Math.atan2(dy, depth))),
+    };
+  };
+
   const step = () => {
     t += 0.016;
-    px += (tx - px) * 0.04;
-    py += (ty - py) * 0.04;
-    const yaw = Math.sin(t * 0.35) * 0.28 + px;
-    group.rotation.y = Math.max(-0.6, Math.min(0.6, yaw));
-    group.rotation.x = 0.04 + py * 0.5;
+    const gaze = gazeTarget();
+    attention += ((gaze ? 1 : 0) - attention) * 0.08;
+    const ease = gaze ? 0.1 : 0.04;
+    px += ((gaze ? gaze.yaw : tx) - px) * ease;
+    py += ((gaze ? gaze.pitch : 0.04 + ty * 0.5) - py) * ease;
+    const sway = 1 - attention;
+    const yaw = Math.sin(t * 0.35) * 0.28 * sway + px;
+    group.rotation.y = Math.max(-0.8, Math.min(0.8, yaw));
+    group.rotation.x = py;
     group.position.y = Math.sin(t * 0.6) * 0.04;
-    head.rotation.z = Math.sin(t * 0.9) * 0.05;
-    head.rotation.x = Math.sin(t * 0.7 + 1) * 0.04;
+    head.rotation.z = Math.sin(t * 0.9) * 0.05 * sway;
+    head.rotation.x = Math.sin(t * 0.7 + 1) * 0.04 * sway;
   };
 
   const tick = () => {
@@ -143,12 +176,30 @@ export function startHeadScene(): void {
 
   const setPaused = (value: boolean) => {
     paused = value;
-    if (toggleLabel) toggleLabel.textContent = paused ? 'Play motion' : 'Pause motion';
+    heroBox.setAttribute('aria-label', `${headLabel}: ${paused ? 'play' : 'pause'} animation`);
     if (paused) draw();
     else play();
   };
 
-  toggle?.addEventListener('click', () => {
+  // Only the head itself responds, not the empty space around it in the stage.
+  const overHead = (e: MouseEvent) => {
+    const pl = placement();
+    if (!pl || pl.dock > 0.01) return false;
+    const cr = canvas.getBoundingClientRect();
+    const k = cr.width && canvas.clientWidth ? cr.width / canvas.clientWidth : 1;
+    const dx = (e.clientX - cr.left) / k - pl.cx;
+    const dy = (e.clientY - cr.top) / k - pl.cy;
+    return Math.hypot(dx, dy) < pl.side * 0.4;
+  };
+  heroBox.addEventListener('pointermove', (e) => {
+    heroBox.style.cursor = overHead(e) ? 'pointer' : '';
+  });
+  heroBox.addEventListener('pointerleave', () => {
+    heroBox.style.cursor = '';
+  });
+  heroBox.addEventListener('click', (e) => {
+    // A keyboard press arrives as a click with detail 0 and always toggles.
+    if (e.detail > 0 && !overHead(e)) return;
     setPaused(!paused);
     try {
       localStorage.setItem(MOTION_KEY, paused ? '1' : '0');
@@ -164,6 +215,34 @@ export function startHeadScene(): void {
   window.addEventListener('scroll', () => paused && draw(), { passive: true });
   new ResizeObserver(resize).observe(canvas);
   new ResizeObserver(() => draw()).observe(heroBox);
+  // Opening the mobile menu grows the header and moves the hero, so redraw even while paused.
+  if (header) new ResizeObserver(() => draw()).observe(header);
+
+  // Links inside any [data-head-look] container (the menu, the hero CTAs) catch the head's eye.
+  const lookable = (e: Event) => (e.target as Element).closest?.('[data-head-look] a') ?? null;
+  const update = () => {
+    lookAt = hovered ?? focused;
+  };
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    hovered = lookable(e);
+    update();
+  });
+  document.addEventListener('focusin', (e) => {
+    focused = lookable(e);
+    update();
+  });
+  document.addEventListener('focusout', () => {
+    focused = null;
+    update();
+  });
+  if (header) {
+    const readMenu = () => {
+      menuOpen = header.hasAttribute('data-menu-open');
+    };
+    new MutationObserver(readMenu).observe(header, { attributes: true, attributeFilter: ['data-menu-open'] });
+    readMenu();
+  }
   document.fonts?.ready.then(() => draw());
 
   resize();
