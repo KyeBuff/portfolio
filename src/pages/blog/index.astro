@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/Container/Container.astro';
+import PostCard from '../../components/PostCard/PostCard.astro';
+import { blog, site } from '../../data/site';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+const [featured, ...rest] = posts;
+---
+
+<BaseLayout title={`Writing — ${site.name}`} description={blog.intro} current="/blog/" noindex={!site.showBlogInNav}>
+  <section class="blog-hero" aria-labelledby="blog-title">
+    <Container>
+      <p class="pill">{blog.eyebrow}</p>
+      <h1 id="blog-title" class="blog-hero__title">{blog.heading}</h1>
+      <p class="blog-hero__intro type-lead">{blog.intro}</p>
+    </Container>
+  </section>
+
+  <section aria-label="Posts" class="blog-posts">
+    <Container className="blog-posts__inner">
+      {posts.length === 0 && <p class="blog-posts__empty">{blog.empty}</p>}
+      {featured && <PostCard post={featured} featured />}
+      {
+        rest.length > 0 && (
+          <div class="blog-posts__grid">
+            {rest.map((post) => (
+              <PostCard post={post} />
+            ))}
+          </div>
+        )
+      }
+    </Container>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-hero {
+    padding-block: 6rem 4rem;
+  }
+
+  .blog-hero .pill {
+    margin: 0 0 1.5rem;
+  }
+
+  .blog-hero__title {
+    margin: 0;
+    max-width: 61.25rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(3rem, 6.4vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  .blog-hero__intro {
+    margin: 2rem 0 0;
+    max-width: 38.75rem;
+    color: var(--color-ink-600);
+  }
+
+  .blog-posts {
+    padding-bottom: 7rem;
+  }
+
+  :global(.blog-posts__inner) {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .blog-posts__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .blog-posts__empty {
+    margin: 0;
+    font-size: 1.3125rem;
+    color: var(--color-ink-600);
+  }
+
+  @media (max-width: 54rem) {
+    .blog-posts__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

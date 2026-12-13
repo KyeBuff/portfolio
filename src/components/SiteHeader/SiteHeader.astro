@@ -1,259 +1,177 @@
 ---
-import SiteHeaderBrand from "./SiteHeaderBrand";
-import SiteHeaderCta from "./SiteHeaderCta";
+import { site, nav, blogNavItem } from '../../data/site';
 
 export interface Props {
-  /** In-page section id (without '#') the "Contact" nav link and CTA scroll to. */
-  contactHref?: string;
-  /** CSS selector for the homepage hero section; the "KB" wordmark appears once it's scrolled past. */
-  heroSelector?: string;
-  /** CSS selector for the hire-me CTA banner; the header's "Contact me" CTA appears once it's scrolled past. */
-  hireMeCtaSelector?: string;
+  /** Render the "Pause motion" button (pages with the 3D head). */
+  hasMotion?: boolean;
+  /** href of the nav item for the current page, e.g. "/blog/". */
+  current?: string;
 }
 
-const {
-  contactHref = "contact",
-  heroSelector = "#homepage-hero",
-  hireMeCtaSelector = "#hire-me-cta",
-} = Astro.props;
-
-const navItems = [
-  { href: "#about", label: "About" },
-  { href: "#tech-stack", label: "Tech Stack" },
-  { href: "#experience", label: "Experience" },
-  { href: `#${contactHref}`, label: "Contact" },
-];
+const { hasMotion = false, current } = Astro.props;
+const items = site.showBlogInNav ? [...nav.slice(0, 2), blogNavItem, ...nav.slice(2)] : nav;
 ---
 
 <header class="site-header">
   <div class="site-header__inner">
-    <SiteHeaderBrand client:load heroSelector={heroSelector} />
-
-    <nav class="site-header__nav" aria-label="Primary">
+    <a href="/" class="site-header__brand">
+      <!-- The 3D head docks into this slot as the visitor scrolls past the hero. -->
+      <span class="site-header__head-slot" data-head-slot aria-hidden="true"></span>
+      {site.name}
+    </a>
+    <nav class="site-header__nav" aria-label="Main">
       <ul>
         {
-          navItems.map((item) => (
+          items.map((item) => (
             <li>
-              <a href={item.href} class="site-header__nav-link">
+              <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
                 {item.label}
               </a>
             </li>
           ))
         }
       </ul>
+      {
+        hasMotion && (
+          <button type="button" class="site-header__motion" data-motion-toggle>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M9 6v12M15 6v12" />
+            </svg>
+            <span class="site-header__motion-label" data-motion-label>Pause motion</span>
+          </button>
+        )
+      }
     </nav>
-
-    <SiteHeaderCta
-      client:load
-      hireMeCtaSelector={hireMeCtaSelector}
-      contactHref={contactHref}
-    />
   </div>
 </header>
 
-<script>
-  // The header's real height varies (single row on desktop, two rows once the
-  // nav wraps below the brand/CTA row on narrow viewports, occasionally three
-  // if the nav itself wraps) so it's measured rather than hardcoded, keeping
-  // the fixed header from ever overlapping page content or anchor targets.
-  const header = document.querySelector<HTMLElement>(".site-header");
-
-  if (header) {
-    const setHeaderHeightVar = () => {
-      document.documentElement.style.setProperty(
-        "--site-header-height",
-        `${header.offsetHeight}px`,
-      );
-    };
-
-    setHeaderHeightVar();
-    new ResizeObserver(setHeaderHeightVar).observe(header);
-  }
-</script>
-
 <style>
-  /* No shared Layout component exists yet, so SiteHeader owns the fixed-header
-     offset itself. If a Layout is introduced later, move these two rules there.
-     The fallback (before the script above runs, or with JS disabled) is sized
-     for the widest known case -- a wrapped two-line mobile header -- so a
-     missing/late measurement never hides content, only adds minor extra
-     whitespace on wider viewports. */
-  :global(:root) {
-    --site-header-height: 9.5rem;
-  }
-
-  :global(html) {
-    scroll-padding-top: var(--site-header-height);
-  }
-
   .site-header {
-    position: fixed;
+    position: sticky;
     top: 0;
-    inset-inline: 0;
-    z-index: 50;
-    box-sizing: border-box;
-    background: var(--color-white);
-  }
-
-  .site-header * {
-    box-sizing: border-box;
+    z-index: 10;
+    background: var(--color-stone-100);
+    border-bottom: 1px solid var(--color-stone-300);
   }
 
   .site-header__inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 1rem var(--container-pad);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    row-gap: 0.5rem;
-    column-gap: 1rem;
-    width: 100%;
-    padding: 0.75rem 1.25rem;
+    gap: 1rem;
   }
 
-  @media (min-width: 48rem) {
-    .site-header__inner {
-      display: grid;
-      grid-template-columns: 7rem 1fr 7rem;
-      flex-wrap: nowrap;
-      padding: 0.75rem 2rem;
-      min-height: 4.5rem;
-    }
+  .site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    color: var(--color-ink-900);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .site-header__head-slot {
+    display: inline-block;
+    flex: none;
+    height: 3rem;
+    width: 0;
+    margin-right: 0;
   }
 
   .site-header__nav {
-    flex: 1 1 100%;
-  }
-
-  @media (min-width: 48rem) {
-    .site-header__nav {
-      grid-column: 2;
-      flex: 1 1 auto;
-    }
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.75rem;
+    font-weight: 500;
+    font-size: 1.0625rem;
   }
 
   .site-header__nav ul {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0 clamp(0.75rem, 2vw, 1rem);
+    gap: 1.75rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  @media (min-width: 48rem) {
-    .site-header__nav ul {
-      gap: clamp(0.5rem, 4vw, 2rem);
-    }
-  }
-
-  .site-header__nav-link {
+  .site-header__nav a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    font-family: var(--font-mono);
-    font-weight: var(--font-weight-bold);
-    font-size: clamp(0.75rem, 2.5vw, 1.5rem);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    min-height: 2.75rem;
+    padding: 0.75rem 0.25rem;
+    color: var(--color-ink-900);
     text-decoration: none;
-    color: var(--color-neutral-900);
-    white-space: nowrap;
+    border-bottom: 2px solid transparent;
   }
 
-  @media (min-width: 48rem) {
-    .site-header__nav-link {
-      font-size: clamp(0.875rem, 2vw, 1.25rem);
+  .site-header__nav a:hover,
+  .site-header__nav a[aria-current='page'] {
+    border-bottom-color: var(--color-ink-900);
+  }
+
+  .site-header__motion {
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--color-ink-900);
+    background: transparent;
+    color: var(--color-ink-900);
+    font: 500 0.9375rem/1 var(--font-sans);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .site-header__motion:hover {
+    background: var(--color-ink-900);
+    color: var(--color-white);
+  }
+
+  @media (max-width: 40rem) {
+    .site-header__inner {
+      padding: 0.5rem 1.25rem;
+      row-gap: 0;
     }
-  }
 
-  .site-header__nav-link:hover {
-    color: var(--color-blue-500);
-  }
-
-  .site-header__nav-link:focus-visible {
-    outline: 3px solid var(--color-neutral-900);
-    outline-offset: 3px;
-  }
-
-  /* :global because these are rendered by the SiteHeaderBrand/SiteHeaderCta
-     Preact islands, which don't receive this file's Astro scope attribute. */
-  :global(.site-header__brand) {
-    flex-shrink: 0;
-    color: var(--color-neutral-900);
-    text-decoration: none;
-    opacity: 0;
-    transform: translateY(-4px);
-    pointer-events: none;
-  }
-
-  @media screen and (max-width: 350px) {
-    :global(.site-header__brand) {
-      display: none;
+    .site-header__brand {
+      font-size: 1.25rem;
     }
-  }
 
-  :global(.site-header__brand.is-visible) {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
+    .site-header__nav {
+      width: 100%;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 1rem;
+    }
 
-  :global(.site-header__brand:hover) {
-    color: var(--color-blue-500);
-  }
+    .site-header__nav ul {
+      gap: 1rem;
+    }
 
-  :global(.site-header__brand:focus-visible) {
-    outline: 3px solid var(--color-neutral-900);
-    outline-offset: 3px;
-  }
-
-  :global(.site-header__cta) {
-    display: none;
-  }
-
-  @media (min-width: 48rem) {
-    :global(.site-header__cta) {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
+    /* Icon-only on small screens; the label stays for screen readers. */
+    .site-header__motion {
+      width: 2.75rem;
+      padding: 0;
       justify-content: center;
-      padding: 0.75rem 0.5rem;
-      /* Same darker gradient as HireMeCta's button, kept for the same reason:
-       enough contrast for white label text (see HireMeCta.astro). */
-      background: linear-gradient(to right, #9874c8, #b854c5);
-      color: var(--color-white);
-      text-decoration: none;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      max-width: 8rem;
     }
-  }
 
-  :global(.site-header__cta.is-visible) {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-
-  :global(.site-header__cta:hover) {
-    background: linear-gradient(to right, #a888d2, #c46bce);
-  }
-
-  :global(.site-header__cta:focus-visible) {
-    outline: 3px solid var(--color-neutral-900);
-    outline-offset: 3px;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.site-header__brand),
-    :global(.site-header__cta),
-    .site-header__nav-link {
-      transition:
-        opacity 0.2s ease,
-        transform 0.2s ease,
-        color 0.15s ease;
+    .site-header__motion-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
   }
 </style>

@@ -1,0 +1,26 @@
+---
+/**
+ * The fixed WebGL layer the cartoon head is drawn on. The head's position is
+ * taken from the element marked [data-head-box] (in the hero) and the
+ * [data-head-slot] in the header.
+ */
+---
+
+<canvas class="head-scene" data-head-canvas aria-hidden="true"></canvas>
+
+<script>
+  // Three.js is large, so it loads in its own chunk and never holds up the rest of the page.
+  import('./head-scene').then(({ startHeadScene }) => startHeadScene());
+</script>
+
+<style>
+  .head-scene {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    pointer-events: none;
+    z-index: 11;
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import '../styles/main.css';
+import SiteHeader from '../components/SiteHeader/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter/SiteFooter.astro';
+import { site } from '../data/site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  /** Show the pause button for the 3D head (homepage only). */
+  hasMotion?: boolean;
+  /** Which nav item is the current page. */
+  current?: string;
+  noindex?: boolean;
+}
+
+const { title = site.title, description = site.description, hasMotion = false, current, noindex = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#f3f1ec" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <slot name="before-header" />
+    <SiteHeader hasMotion={hasMotion} current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>

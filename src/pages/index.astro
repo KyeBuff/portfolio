@@ -1,26 +1,16 @@
 ---
-import "../styles/main.css";
-import SiteHeader from "../components/SiteHeader/SiteHeader.astro";
-import HomepageHero from "../components/HomepageHero/HomepageHero.astro";
-import SiteFooter from "../components/SiteFooter/SiteFooter.astro";
-import TechStack from "../components/TechStack/TechStack.astro";
-import Intro from "../components/Intro/Intro.astro";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero/Hero.astro';
+import FeaturedWork from '../components/FeaturedWork/FeaturedWork.astro';
+import About from '../components/About/About.astro';
+import Testimonials from '../components/Testimonials/Testimonials.astro';
+import Contact from '../components/Contact/Contact.astro';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Kye Buffery | Software Developer</title>
-  </head>
-  <body>
-    <SiteHeader />
-    <HomepageHero />
-    <Intro />
-    <TechStack />
-    <SiteFooter />
-  </body>
-</html>
+<BaseLayout hasMotion>
+  <Hero />
+  <FeaturedWork />
+  <About />
+  <Testimonials />
+  <Contact />
+</BaseLayout>

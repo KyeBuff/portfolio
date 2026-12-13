@@ -1,44 +1,34 @@
 /**
- * Design tokens extracted from the Figma "Homepage" frame
- * (https://www.figma.com/design/NzfqI3kyVnKlilYVDpOVgL/Portfolio?node-id=1-23).
- *
- * Colours are raw Figma values. Two components already ship AA-adjusted
- * variants of some of these (see HomepageHero.astro and HireMeCta.astro) —
- * that's intentional and documented there; this file is the source palette,
- * not a mandate to re-point those components at it.
- *
- * Typography sizes are fluid: `clamp(mobile, preferred-vw, desktop)`, where
- * `desktop` is the literal Figma value and the vw term is `desktop / 1440 * 100`
- * (1440 = the frame width), so the size lands exactly on the Figma spec at a
- * 1440px viewport and scales continuously down to the mobile minimum below
- * that — covering phone and tablet widths without extra breakpoints.
+ * Design tokens: a calm stone ground with loud accents.
+ * Every text/background pair used on the site meets WCAG AA contrast
+ * (accent colours are only ever used behind dark ink, never as text on stone).
  */
-
 :root {
-  /* Brand */
-  --color-purple-500: #b388eb;
-  --color-magenta-500: #d963e8;
-  --color-blue-500: #3bacdc;
-  --color-cyan-400: #72ddf7;
-
-  /* Neutrals (dark -> light) */
-  --color-neutral-900: #202020;
-  --color-neutral-800: #282828;
-  --color-neutral-700: #3a3a3a;
-  --color-neutral-600: #3d3d3d;
-  --color-neutral-300: #d9d9d9;
-  --color-neutral-100: #eeeeee;
+  /* Ground and ink */
+  --color-stone-100: #f3f1ec;
+  --color-stone-200: #e9e6df;
+  --color-stone-300: #e2ded6;
+  --color-stone-500: #a9a69e;
+  --color-stone-600: #8a867e;
+  --color-ink-900: #16181d;
+  --color-ink-600: #50545c;
+  --color-ink-on-dark: #c4c8d0;
+  --color-ink-line: #4a4e58;
   --color-white: #ffffff;
 
-  /* Gradients */
-  --gradient-hero-text: linear-gradient(to right, var(--color-blue-500), var(--color-magenta-500));
-  --gradient-cta-button: linear-gradient(to right, var(--color-purple-500), var(--color-magenta-500));
-  --gradient-panel: linear-gradient(146.48deg, var(--color-blue-500) 12.094%, var(--color-magenta-500) 71.105%);
+  /* Accents */
+  --color-accent: #ff5a36;
+  --color-rust: #b4552a;
 
   /* Type */
-  --font-mono: "Iosevka Charon Mono", "Iosevka", ui-monospace, "Cascadia Code", "JetBrains Mono", monospace;
-  --font-weight-regular: 400;
-  --font-weight-bold: 700;
-}
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', var(--font-sans);
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-@import 'typography.css';
+  /* Layout */
+  --container-max: 82.5rem; /* 1320px */
+  --container-pad: 2rem;
+  --radius-card: 1.75rem;
+  --radius-pill: 999px;
+  --header-offset: 6.5rem;
+}

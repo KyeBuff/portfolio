@@ -1,0 +1,245 @@
+---
+import Container from '../Container/Container.astro';
+import { work } from '../../data/site';
+---
+
+<section id="work" class="work" aria-labelledby="work-title">
+  <Container>
+    <div class="work__head">
+      <h2 id="work-title" class="type-h2">{work.heading}</h2>
+      <p class="work__intro">{work.intro}</p>
+    </div>
+
+    <div class="work__grid">
+      {
+        work.cards.map((card) => (
+          <article class:list={['card', 'rise', `card--${card.tone}`, `span-${card.span}`, { 'card--tall': card.tall, 'card--wide': card.span === 6 }]}>
+            {card.tall ? <p class="pill">{card.tag}</p> : <p class="card__tag type-tag">{card.tag}</p>}
+            <div class="card__body">
+              <h3 class:list={['card__title', card.tall ? 'card__title--feature' : 'type-h3']}>{card.title}</h3>
+              <p class="card__description">{card.description}</p>
+            </div>
+            {(card.stat || card.tech) && (
+              <div class="card__meta">
+                {card.stat && (
+                  <p class="card__stat">
+                    <span class="card__stat-value">{card.stat.value}</span>
+                    <span class="card__stat-label">{card.stat.label}</span>
+                  </p>
+                )}
+                {card.tech && (
+                  <ul class="card__tech" aria-label="Technology">
+                    {card.tech.map((t) => <li>{t}</li>)}
+                  </ul>
+                )}
+              </div>
+            )}
+            {card.link && (
+              <a href={card.link.href} class="text-link card__link">
+                {card.link.label}
+                <span class="visually-hidden">: {card.title}</span>
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </Container>
+</section>
+
+<style>
+  .work {
+    padding-block: 3.5rem 7rem;
+  }
+
+  .work__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .work__head h2,
+  .work__intro {
+    margin: 0;
+  }
+
+  .work__intro {
+    max-width: 26.25rem;
+    color: var(--color-ink-600);
+  }
+
+  .work__grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .span-2 { grid-column: span 2; }
+  .span-3 { grid-column: span 3; }
+  .span-4 { grid-column: span 4; }
+  .span-6 { grid-column: span 6; }
+
+  .card {
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .card p {
+    margin: 0;
+  }
+
+  .card--ink {
+    background: var(--color-ink-900);
+    color: var(--color-white);
+  }
+
+  .card--paper {
+    background: var(--color-white);
+  }
+
+  .card--rust {
+    background: var(--color-rust);
+    color: var(--color-white);
+  }
+
+  .card--paper .card__tag,
+  .card--paper .card__description {
+    color: var(--color-ink-600);
+  }
+
+  .card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .card__title {
+    margin: 0;
+  }
+
+  .card__description {
+    font-size: 1.0625rem;
+  }
+
+  .card--tall {
+    grid-row: span 2;
+    padding: 2.75rem;
+    gap: 1.5rem;
+    min-height: 32.5rem;
+  }
+
+  .card__title--feature {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 3.4vw, 3rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .card--tall .card__body {
+    gap: 1.5rem;
+  }
+
+  .card--tall .card__description {
+    max-width: 40rem;
+    font-size: 1.1875rem;
+    color: var(--color-ink-on-dark);
+  }
+
+  .card__meta {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 2rem;
+  }
+
+  .card__stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card__stat-value {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 4.5rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--color-accent);
+  }
+
+  .card__stat-label {
+    color: var(--color-ink-on-dark);
+    font-size: 1rem;
+  }
+
+  .card__tech {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    max-width: 32.5rem;
+  }
+
+  .card__tech li {
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.625rem;
+    border: 1px solid var(--color-ink-line);
+    font-size: 0.9375rem;
+  }
+
+  .card__link {
+    margin-top: auto;
+  }
+
+  .card--tall .card__link {
+    margin-top: 0;
+  }
+
+  .card--wide {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    column-gap: 3rem;
+  }
+
+  .card--wide .card__body {
+    display: contents;
+  }
+
+  .card--wide .card__tag {
+    flex-basis: 100%;
+  }
+
+  .card--wide .card__description {
+    max-width: 40rem;
+  }
+
+  @media (max-width: 60rem) {
+    .work__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .span-2,
+    .span-3,
+    .span-4,
+    .span-6 {
+      grid-column: auto;
+    }
+
+    .card--tall {
+      grid-row: auto;
+      padding: 2rem;
+      min-height: 0;
+    }
+  }
+</style>
