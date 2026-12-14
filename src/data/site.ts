@@ -85,9 +85,9 @@ export const work = {
     {
       id: 'travelwest',
       tag: 'Real-time data · Re-architecture',
-      title: 'travelWEST Journey Planner',
+      title: 'travelWEST website and apps',
       description:
-        'Used by thousands of people every day, it combines real-time timetables, critical disruption APIs and live network map data. I led the rebuild on Next.js 15: mostly static pages kept current through Incremental Static Regeneration, backed by a Laravel API that intercepts and caches every external feed.',
+        'Used by thousands of people every day, it combines real-time timetables, critical disruption APIs and live network map data. I led the rebuild on Next.js: mostly static pages kept current through Incremental Static Regeneration, backed by a Laravel API that handles data feed orchestration.',
       span: 4,
       tall: true,
       tone: 'ink',
@@ -223,11 +223,19 @@ export const testimonials = {
   heading: 'What people say',
   items: [
     {
-      quote: "Everyone we have worked with at Lunar have showed great technical expertise… [rest of the quote from Lunar's travelWEST page]",
-      attribution: 'Principal Transport Operations Officer, WECA',
+      quote:
+        "@Kye the travelWEST website and Journey Planner are looking and working great. It's really impressive to pull off such a big project so smoothly. Thanks for all of your hard work on this one.",
+      attribution: 'Pete New, Founder of Lunar Web Development Ltd',
     },
-    { quote: '[Quote from a client contact, such as Hey!Broadband or Shaped By]', attribution: '[Name, role, company]' },
-    { quote: '[Quote from a Lunar colleague or a developer you trained]', attribution: '[Name, role, company]' },
+    {
+      quote:
+        "As you know I've had a whirlwind of experiences with software developers and have found that @Kye has been the most capable, consistent and reliable of them all.",
+      attribution: 'Charlie Earle, Founder of MyPlacement',
+    },
+    {
+      quote: "@Kye built the website for Nestival, our event, and made the whole thing easy from start to finish. He understood what we were after straight away, kept us in the loop and delivered something we were proud to send people to. We honestly can't thank you enough.",
+      attribution: 'Will Puckett, Owner of Nest Beach Club',
+    },
   ] satisfies Testimonial[],
 };
 

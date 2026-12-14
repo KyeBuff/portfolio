@@ -6,6 +6,11 @@ export interface TestimonialCarouselProps {
   items: Testimonial[];
 }
 
+/** Wraps @mentions in a span so they can be styled. */
+function withMentions(text: string) {
+  return text.split(/(@\w+)/).map((part) => (part.startsWith('@') ? <span class="testimonials__mention">{part}</span> : part));
+}
+
 /** Manual carousel: it never moves on its own, so nothing needs pausing. */
 export default function TestimonialCarousel({ heading, items }: TestimonialCarouselProps) {
   const [index, setIndex] = useState(0);
@@ -37,7 +42,7 @@ export default function TestimonialCarousel({ heading, items }: TestimonialCarou
               <svg aria-hidden="true" width="56" height="44" viewBox="0 0 56 44" class="testimonials__mark">
                 <path d="M0 44V26C0 11 8 2 22 0l3 7C16 10 12 16 12 23h12v21H0Zm31 0V26C31 11 39 2 53 0l3 7c-9 3-13 9-13 16h12v21H31Z" />
               </svg>
-              <blockquote>{item.quote}</blockquote>
+              <blockquote>{withMentions(item.quote)}</blockquote>
               <figcaption>{item.attribution}</figcaption>
             </figure>
           ))}
