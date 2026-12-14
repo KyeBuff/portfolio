@@ -46,7 +46,7 @@ export const site = {
   name: 'Kye Buffery',
   title: 'Kye Buffery — Lead Developer',
   description:
-    'Kye Buffery, Lead Developer at Lunar Web Development: data-heavy web applications in Laravel, Next.js, React and TypeScript.',
+    'Kye Buffery, Lead Developer at Lunar Web Development: complex web applications in Laravel, Next.js, React and TypeScript.',
   location: 'Sandford, North Somerset',
   email: 'kyebuffery14@gmail.com',
   /** The blog is phase 2: keep it out of the navigation until there are two or three posts. */
@@ -62,9 +62,17 @@ export const nav: NavItem[] = [
 export const blogNavItem: NavItem = { href: '/blog/', label: 'Blog' };
 
 export const hero = {
-  headline: { before: 'Trained on', emphasis: 'nine years', after: 'of production.' },
-  intro:
-    "I'm Kye, a Lead Developer at Lunar with over nine years of commercial experience architecting, developing and maintaining complex web applications in Laravel, Next.js, React and TypeScript, as well as content platforms in WordPress. I combine hands-on engineering with technical leadership: architecture decisions, code quality, project delivery and mentoring developers.",
+  headline: ["Hi, I'm Kye!"],
+  /** Each paragraph is a list of runs: plain strings, or `{ mark }` for a phrase underlined with the accent squiggle. */
+  intro: [
+    [
+      'I build ',
+      { mark: 'fast, resilient web apps' },
+      ' across the stack, and work with clients to make sure they add ',
+      { mark: 'real business value' },
+      '.',
+    ],
+  ] as (string | { mark: string })[][],
   primaryCta: { href: '#work', label: 'See my work' },
   secondaryCta: { href: '#contact', label: 'Get in touch' },
   headLabel: 'Cartoon low-poly 3D head of Kye Buffery',
@@ -92,10 +100,10 @@ export const work = {
       tag: 'Laravel apps & APIs · Associated Press',
       title: 'AP Verify and newsroom tools',
       description:
-        "Three Laravel apps and APIs used across AP's global newsroom, including AP Verify, which brings 25+ third-party APIs into one real-time dashboard (Laravel TALL stack, Redis and websockets) so journalists can check social posts, photos and video.",
+        "Three Laravel apps used across AP's global newsroom, including AP Verify, which brings 25+ third-party APIs into a comprehensive content verification platform.",
       span: 2,
       tone: 'paper',
-      link: { href: 'https://verify.ap.org/', label: 'Visit AP Verify' },
+      link: { href: 'https://lunar.build/projects/ap-verify', label: 'Read the case study' },
     },
     {
       id: 'heybroadband',
@@ -140,9 +148,9 @@ export const work = {
 export const about = {
   heading: 'About',
   paragraphs: [
-    "I've led development at Lunar Web Development since 2020. I own our travel product development, which the agency now builds its strategy around, and take several projects at a time from requirements and architecture through sprint planning, code review and launch.",
-    'Before code I spent five years in financial services, which is where I learned that reliability and clear communication matter more than clever tricks.',
-    "Agency life means new clients, codebases and teams all the time. I've joined projects mid-flight, like taking over Hey!Broadband's site, and shipped alongside clients' own developers and partners such as GoCardless's integration team.",
+    "I'm a lead developer who works across a variety of tech stacks, and I enjoy everything from improving UX through to DevOps. I like building things people rely on, where speed and resilience actually matter.",
+    "I took an unconventional route into software development: I taught myself first, then formalised my knowledge through a coding bootcamp in 2017. Within five years I'd gone from bootcamp graduate to lead developer.",
+    "I've built strong technical skills along the way, but I don't just deliver isolated features. At Lunar, I work closely with clients to understand their needs, build long-standing relationships, and deliver solutions that add real business value.",
   ],
   skills: [
     'TypeScript', 'PHP', 'React', 'Next.js', 'Laravel', 'Node.js', 'REST & GraphQL', 'MySQL / PostgreSQL',

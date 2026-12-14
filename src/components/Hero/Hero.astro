@@ -18,16 +18,24 @@ import { hero } from '../../data/site';
   <HeadScene />
   <Container className="hero__content">
     <h1 id="hero-title" class="hero__title type-display">
-      {hero.headline.before}<br />
-      <span class="hero__emphasis">
-        {hero.headline.emphasis}
-        <svg aria-hidden="true" viewBox="0 0 400 24" preserveAspectRatio="none">
-          <path d="M4 16 C 70 6, 150 20, 220 11 S 340 6, 396 14" />
-        </svg>
-      </span><br />
-      {hero.headline.after}
+      {hero.headline.map((line, i) => (
+        <Fragment>{i > 0 && <br />}{line}</Fragment>
+      ))}
     </h1>
-    <p class="hero__intro type-lead">{hero.intro}</p>
+    {hero.intro.map((paragraph) => (
+      <p class="hero__intro type-lead">
+        {paragraph.map((run) =>
+          typeof run === 'string' ? run : (
+            <span class="hero__mark">
+              {run.mark}
+              <svg aria-hidden="true" viewBox="0 0 400 24" preserveAspectRatio="none">
+                <path d="M4 16 C 70 6, 150 20, 220 11 S 340 6, 396 14" vector-effect="non-scaling-stroke" />
+              </svg>
+            </span>
+          )
+        )}
+      </p>
+    ))}
     <div class="hero__ctas" data-head-look>
       <a href={hero.primaryCta.href} class="btn btn--accent">
         {hero.primaryCta.label}
@@ -74,24 +82,25 @@ import { hero } from '../../data/site';
     max-width: 70rem;
   }
 
-  .hero__emphasis {
+  .hero__mark {
     position: relative;
     display: inline-block;
+    color: var(--color-ink-900);
   }
 
-  .hero__emphasis svg {
+  .hero__mark svg {
     position: absolute;
     left: 0;
-    bottom: -0.12em;
+    bottom: -0.1em;
     width: 100%;
-    height: 0.2em;
+    height: 0.3em;
     overflow: visible;
   }
 
-  .hero__emphasis path {
+  .hero__mark path {
     fill: none;
     stroke: var(--color-accent);
-    stroke-width: 7;
+    stroke-width: 3;
     stroke-linecap: round;
   }
 
@@ -99,6 +108,10 @@ import { hero } from '../../data/site';
     margin: 2.5rem 0 0;
     max-width: 37.5rem;
     color: var(--color-ink-600);
+  }
+
+  .hero__intro + .hero__intro {
+    margin-top: 1rem;
   }
 
   .hero__ctas {

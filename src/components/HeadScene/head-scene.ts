@@ -107,8 +107,27 @@ export function startHeadScene(): void {
     const H = canvas.clientHeight;
     const x = pl.cx - pl.side / 2;
     const y = H - (pl.cy + pl.side / 2);
+    // The canvas sits above the header so the head can dock into it, which also puts it
+    // above the open mobile menu. Leave out the part of the head the menu covers.
+    let top = pl.cy - pl.side / 2;
+    let bottom = pl.cy + pl.side / 2;
+    const menu = slot?.closest('header')?.hasAttribute('data-menu-open') ? slot.closest('header')?.querySelector('nav') : null;
+    if (menu) {
+      const cr = canvas.getBoundingClientRect();
+      const k = cr.width && canvas.clientWidth ? cr.width / canvas.clientWidth : 1;
+      const r = menu.getBoundingClientRect();
+      const mTop = (r.top - cr.top) / k;
+      const mBottom = (r.bottom - cr.top) / k;
+      const mLeft = (r.left - cr.left) / k;
+      const mRight = (r.right - cr.left) / k;
+      if (mRight > x && mLeft < x + pl.side && mBottom > top && mTop < bottom) {
+        if (mBottom - top < bottom - mTop) top = mBottom; // menu covers the head's top
+        else bottom = mTop;
+      }
+    }
+    if (bottom - top < 1) return;
     renderer.setViewport(x, y, pl.side, pl.side);
-    renderer.setScissor(x, y, pl.side, pl.side);
+    renderer.setScissor(x, H - bottom, pl.side, bottom - top);
     renderer.setScissorTest(true);
     renderer.render(scene, camera);
   };
@@ -239,6 +258,7 @@ export function startHeadScene(): void {
   if (header) {
     const readMenu = () => {
       menuOpen = header.hasAttribute('data-menu-open');
+      draw(); // re-clip around the menu, even while paused
     };
     new MutationObserver(readMenu).observe(header, { attributes: true, attributeFilter: ['data-menu-open'] });
     readMenu();
