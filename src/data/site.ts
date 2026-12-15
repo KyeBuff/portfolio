@@ -28,8 +28,8 @@ export interface Job {
   dates: string;
   title: string;
   org: string;
-  summary: string;
-  points: string[];
+  /** A short paragraph shown when the role is selected: who the work was for, not a CV list. */
+  overview: string;
 }
 
 export interface Testimonial {
@@ -46,7 +46,7 @@ export const site = {
   name: 'Kye Buffery',
   title: 'Kye Buffery — Lead Developer',
   description:
-    'Kye Buffery, Lead Developer at Lunar Web Development: complex web applications in Laravel, Next.js, React and TypeScript.',
+    'Kye Buffery, Lead Developer at Lunar: complex web applications in Laravel, Next.js, React and TypeScript.',
   location: 'Sandford, North Somerset',
   email: 'kyebuffery14@gmail.com',
   /** The blog is phase 2: keep it out of the navigation until there are two or three posts. */
@@ -80,24 +80,24 @@ export const hero = {
 
 export const work = {
   heading: 'Featured work',
-  intro: 'Real-time data, large API integrations and the architecture behind them.',
+  intro: "",
   cards: [
     {
       id: 'travelwest',
-      tag: 'Real-time data · Re-architecture',
+      tag: 'Critical public service · High-availability',
       title: 'travelWEST website and apps',
       description:
         'Used by thousands of people every day, it combines real-time timetables, critical disruption APIs and live network map data. I led the rebuild on Next.js: mostly static pages kept current through Incremental Static Regeneration, backed by a Laravel API that handles data feed orchestration.',
       span: 4,
-      tall: true,
+      tall: false,
       tone: 'ink',
-      stat: { value: '100%', label: 'uptime since launch' },
-      tech: ['Next.js 15', 'ISR', 'Laravel caching API', 'Disruption APIs', 'Notifications', 'WCAG 2.2 AA'],
+      stat: { value: '100%', label: 'JP uptime since launch' },
+      tech: ['Tech Lead', 'Next.js', 'Laravel', '20+ API integrations', 'WCAG 2.2 AA'],
       link: { href: 'https://lunar.build/projects/travelwest', label: 'Read the case study' },
     },
     {
       id: 'ap',
-      tag: 'Laravel apps & APIs · Associated Press',
+      tag: 'Laravel · Redis · Websockets · Associated Press',
       title: 'AP Verify and newsroom tools',
       description:
         "Three Laravel apps used across AP's global newsroom, including AP Verify, which brings 25+ third-party APIs into a comprehensive content verification platform.",
@@ -107,7 +107,7 @@ export const work = {
     },
     {
       id: 'heybroadband',
-      tag: 'Payments · Integrations · Maintenance',
+      tag: 'Ecommerce · Payment processing',
       title: 'Hey!Broadband',
       description:
         "I led our takeover of the full-fibre provider's Next.js and Strapi site, then the new work: GoCardless payment processing, One Touch Switch for customers changing provider, rebuilt coverage pages, and a multi-step checkout with funnel tracking to cut drop-off.",
@@ -116,31 +116,23 @@ export const work = {
       link: { href: 'https://lunar.build/projects/heybroadband', label: 'Read the case study' },
     },
     {
-      id: 'lunar',
-      tag: 'Engineering leadership · Lunar Web Development',
-      title: 'Engineering standards at Lunar',
-      description:
-        "Introduced CI on GitHub Actions with Vitest, Playwright, TypeScript checks and Larastan, now running on travelWEST and the Lunar website with more projects to follow. Moved local development to Docker, saving [X] hours [per week / per new starter], and trained the whole development team on Next.js. I also own travel product development, which Lunar's strategy now centres on.",
-      span: 3,
-      tone: 'ink',
-    },
-    {
       id: 'ai',
       tag: 'AI · Developer tooling',
-      title: 'Working with AI agents',
+      title: 'Working with AI',
       description:
-        'I build with AI coding agents every day, running several in parallel Git worktrees and isolated sandboxes so more work moves at once, with tests, static analysis and code review keeping the output honest.',
-      span: 3,
+        "I brought GitHub Copilot into Lunar in 2023 and have led our adoption of AI since. Today I run Claude in Docker AI sandboxes with strict network policies, and use MCP to connect it to our CMSs, bug reporting and ticketing. I've also raised test coverage and strengthened CI across our projects, so AI-generated code is checked automatically.",
+      span: 2,
       tone: 'paper',
     },
     {
-      id: 'develop-me',
-      tag: 'Teaching · 2019–2021',
-      title: 'Develop Me bootcamp',
+      id: 'nestival',
+      tag: 'Freelance work',
+      title: 'Nestival',
       description:
-        'Taught HTML, CSS, JavaScript and React to four cohorts, around 50 people moving into tech careers, on the same course I graduated from in 2017.',
-      span: 6,
-      tone: 'paper',
+        "As a fully autonomous Lead Developer I like taking on freelance projects. My most recent build is Nestival, a showcase site for the biggest party in Pnomh Penh. It integrates the client's ticketing software and is built in Next.js and Typescript",
+      span: 2,
+      tone: 'ink',
+      link: { href: 'https://nestival.org', label: 'Take a look' },
     },
   ] satisfies WorkCard[],
 };
@@ -152,70 +144,44 @@ export const about = {
     "I took an unconventional route into software development: I taught myself first, then formalised my knowledge through a coding bootcamp in 2017. Within five years I'd gone from bootcamp graduate to lead developer.",
     "I've built strong technical skills along the way, but I don't just deliver isolated features. At Lunar, I work closely with clients to understand their needs, build long-standing relationships, and deliver solutions that add real business value.",
   ],
+  skillsIntro:
+    "I don't think specific languages and frameworks really matter these days, but for what it's worth, here's what I have experience with:",
   skills: [
-    'TypeScript', 'PHP', 'React', 'Next.js', 'Laravel', 'Node.js', 'REST & GraphQL', 'MySQL / PostgreSQL',
-    'Redis', 'AWS', 'DigitalOcean', 'Docker', 'Ansible', 'DDEV', 'GitHub Actions', 'Vitest', 'Playwright', 'Larastan',
+    'TypeScript', 'React', 'Next.js', 'Laravel', 'MySQL', 'MongoDB',
+    'Redis', 'Vue', 'Alpine.js', 'DevOps', 'Docker', 'Ansible', 'Cypress', 'Playwright', 'Vitest', 'PHPUnit', 'CI', 'AWS', 'Digital Ocean', 'Cloudflare', 'Vercel'
   ],
   timelineHeading: 'Timeline',
   timelineHint: 'Select a role to read more about it.',
-  backLabel: 'Back to overview',
 };
 
 export const jobs: Job[] = [
   {
-    years: '2020 – now', dates: 'Jan 2020 – present · Remote', title: 'Lead Developer', org: 'Lunar Web Development Ltd',
-    summary: 'Leading architecture, engineering standards and travel product development.',
-    points: [
-      'Own travel product development, which Lunar now builds its strategy around.',
-      'Led the rebuild of the travelWEST Journey Planner on Next.js and Laravel, with 100% uptime since launch.',
-      'Delivered three Laravel apps and APIs for the Associated Press newsroom, including AP Verify, which integrates 25+ third-party APIs.',
-      'Introduced CI on GitHub Actions with Vitest, Playwright, TypeScript checks and Larastan: live on travelWEST and the Lunar website, with more projects to follow.',
-      'Moved local development to Docker, saving [X] hours [per week / per new starter].',
-      'Introduced Next.js at Lunar and trained the whole development team on it.',
-      'Run delivery from requirements and architecture through backlog and sprint planning across several concurrent projects.',
-    ],
+    years: '2020 – now', dates: 'Jan 2020 – present · Remote', title: 'Lead Developer', org: 'Lunar',
+    overview:
+      "I lead development for Lunar's biggest clients. For travelWEST I led the rebuild of the website and Journey Planner, which has had 100% uptime since launch. For the Associated Press I built three Laravel apps used across its global newsroom, including AP Verify. I also work with OpenAthens and Gather Students, and own Lunar's travel product development.",
   },
   {
     years: '2019 – 2021', dates: 'Nov 2019 – Mar 2021 · Part-time', title: 'Coding Bootcamp Instructor', org: 'Develop Me',
-    summary: 'Teaching front-end development to career changers.',
-    points: [
-      'Taught HTML, CSS, JavaScript and React to four cohorts, around 50 students moving into tech careers.',
-      'Ran live coding demonstrations, talking through the trade-offs of different approaches.',
-      'Gave hands-on support during code challenges and adapted teaching to each learner.',
-      'Wrote teaching materials for the syllabus and carried out student reviews.',
-    ],
+    overview:
+      'I taught HTML, CSS, JavaScript and React to four Develop Me cohorts, around 50 people moving into tech careers, on the same course I graduated from in 2017.',
   },
   {
     years: '2019 – 2020', dates: 'Jan 2019 – Jan 2020', title: 'Mid-Level Software Developer', org: 'Swoop Patagonia, Antarctica and Arctic',
-    summary: 'Rebuilding customer-facing booking tools.',
-    points: [
-      'Led the migration of the legacy Adventure Planner to Laravel and React, improving NPS and modernising booking.',
-      'Built a customer feedback and reviews app in Laravel and React, feeding UX improvements across the site.',
-      'Developed new features for the existing CMS and CRM, working with the product owner on requirements.',
-      'Coached junior developers, reviewed code and provided out-of-hours support for critical services.',
-    ],
+    overview:
+      "At Swoop I moved the Adventure Planner, the company's booking tool, to Laravel and React, and built the customer reviews app that fed UX improvements across the site.",
   },
   {
-    years: '2018 – 2019', dates: 'Jan 2018 – Jan 2019', title: 'Developer', org: 'Lunar Web Development Ltd',
-    summary: 'Building agency projects across many stacks.',
-    points: [
-      'Built agency projects across a variety of languages and frameworks.',
-      'Took part in backlog and sprint definition, and updated stakeholders on build progress.',
-      'Supported Develop Me, Lunar’s partner company, as a teaching assistant on the bootcamp.',
-    ],
+    years: '2018 – 2019', dates: 'Jan 2018 – Jan 2019', title: 'Developer', org: 'Lunar',
+    overview:
+      "My first role after the bootcamp: building projects for Lunar's clients across many languages and frameworks, and helping out as a teaching assistant at Develop Me, Lunar's partner company.",
   },
   {
     years: '2017', dates: '2017', title: 'Coding Fellowship', org: 'Develop Me Training',
-    summary: 'Where the career change started.',
-    points: [
-      'An intensive 12-week, hands-on web development programme covering core technologies, tools and processes.',
-      'Included a paid industry work placement.',
-    ],
+    overview: 'An intensive 12-week, hands-on web development programme, finishing with a paid industry placement.',
   },
   {
     years: '2006 – 2008', dates: '2006 – 2008', title: 'BTEC National Diploma in IT', org: 'City of Bristol College',
-    summary: 'Level 3 qualification in Information Technology.',
-    points: ['Level 3 BTEC National Diploma in Information Technology.'],
+    overview: 'Level 3 BTEC National Diploma in Information Technology.',
   },
 ];
 
@@ -225,7 +191,7 @@ export const testimonials = {
     {
       quote:
         "@Kye the travelWEST website and Journey Planner are looking and working great. It's really impressive to pull off such a big project so smoothly. Thanks for all of your hard work on this one.",
-      attribution: 'Pete New, Founder of Lunar Web Development Ltd',
+      attribution: 'Pete New, Founder of Lunar',
     },
     {
       quote:
@@ -240,8 +206,15 @@ export const testimonials = {
 };
 
 export const contact = {
-  heading: 'Got a system that needs building?',
-  body: 'Tell me about the problem. I usually reply within a couple of working days.',
+  heading: "Let's talk",
+  body: "Whether you're exploring a new idea or looking to improve an existing product, get in touch. ",
+  form: {
+    labels: { name: 'Name', email: 'Email', message: 'What are you building?' },
+    submitLabel: 'Send message',
+    sendingLabel: 'Sending…',
+    successMessage: "Thanks, your message is on its way. I'll be in touch soon.",
+    errorMessage: "Sorry, your message couldn't be sent. Please try again.",
+  },
   socials: [
     { label: 'GitHub', href: 'https://github.com/KyeBuff' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kye-buffery/' },
@@ -250,7 +223,7 @@ export const contact = {
 
 export const footer = {
   copyright: `© ${new Date().getFullYear()} Kye Buffery · Sandford, North Somerset`,
-  accessibility: 'Built to WCAG 2.2 Level A. Motion can be paused at any time.',
+  accessibility: 'Built to WCAG 2.2 Level A.',
 };
 
 export const blog = {

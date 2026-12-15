@@ -1,12 +1,49 @@
 ---
 import Container from '../Container/Container.astro';
-import AboutPanel from './AboutPanel';
 import { about, jobs } from '../../data/site';
 ---
 
 <section id="about" class="about" aria-labelledby="about-title">
   <Container>
-    <AboutPanel client:visible {...about} jobs={jobs} />
+    <div class="about__grid">
+      <div>
+        <h2 id="about-title" class="type-h2 about__title">{about.heading}</h2>
+        {about.paragraphs.map((p, i) => <p class={i === 0 ? 'about__lead' : 'about__para'}>{p}</p>)}
+        <p class="about__para about__skills-intro">{about.skillsIntro}</p>
+        <ul class="about__skills" aria-label="Core stack">
+          {about.skills.map((skill) => <li>{skill}</li>)}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="about__timeline-title">{about.timelineHeading}</h3>
+        <p class="about__hint">{about.timelineHint}</p>
+        <ol class="about__timeline">
+          {
+            jobs.map((job) => (
+              <li class="about__row">
+                {/* A shared name makes the rows an exclusive accordion: opening one closes the others. */}
+                <details name="timeline" class="about__item">
+                  <summary class="about__role">
+                    <span class="about__years">{job.years}</span>
+                    <span>
+                      <strong>{job.title}</strong>, {job.org}
+                    </span>
+                    <svg aria-hidden="true" class="about__chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <div class="about__detail">
+                    <p class="about__dates">{job.dates}</p>
+                    <p>{job.overview}</p>
+                  </div>
+                </details>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
   </Container>
 </section>
 
@@ -16,29 +53,33 @@ import { about, jobs } from '../../data/site';
     padding-block: 7rem;
   }
 
-  .about :global(.about__grid) {
+  .about .about__grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 27.5rem), 1fr));
     gap: 4rem;
   }
 
-  .about :global(.about__title) {
+  .about .about__title {
     margin: 0 0 1.75rem;
   }
 
-  .about :global(.about__lead) {
+  .about .about__lead {
     margin: 0 0 1.25rem;
     font-size: 1.3125rem;
     line-height: 1.55;
   }
 
-  .about :global(.about__para) {
+  .about .about__para {
     margin: 0 0 1.25rem;
     color: var(--color-ink-600);
   }
 
-  .about :global(.about__skills) {
-    margin: 2rem 0 0;
+  .about .about__skills-intro {
+    margin: 2rem 0 1rem;
+  }
+
+  .about .about__skills {
+    margin: 0;
     padding: 0;
     list-style: none;
     display: flex;
@@ -46,7 +87,7 @@ import { about, jobs } from '../../data/site';
     gap: 0.625rem;
   }
 
-  .about :global(.about__skills li) {
+  .about .about__skills li {
     padding: 0.5rem 0.875rem;
     border-radius: 0.625rem;
     background: var(--color-white);
@@ -54,81 +95,39 @@ import { about, jobs } from '../../data/site';
     font-weight: 500;
   }
 
-  .about :global(.about__job) {
-    background: var(--color-white);
-    border-radius: 1.5rem;
-    padding: 2.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .about :global(.about__job p) {
-    margin: 0;
-  }
-
-  .about :global(.about__job-title) {
-    margin: 0;
-    outline: none;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 2.25rem;
-    line-height: 1.05;
-    letter-spacing: -0.025em;
-  }
-
-  .about :global(.about__job-org) {
-    font-size: 1.1875rem;
-    color: var(--color-ink-600);
-  }
-
-  .about :global(.about__job-points) {
-    margin: 0.5rem 0 0;
-    padding-left: 1.375rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-    font-size: 1.0625rem;
-  }
-
-  .about :global(.about__back) {
-    margin-top: 0.75rem;
-    align-self: flex-start;
-  }
-
-  .about :global(.about__timeline-title) {
+  .about .about__timeline-title {
     margin: 0 0 0.5rem;
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 1.5rem;
   }
 
-  .about :global(.about__hint) {
+  .about .about__hint {
     margin: 0 0 1.25rem;
     color: var(--color-ink-600);
     font-size: 1rem;
   }
 
-  .about :global(.about__timeline) {
+  .about .about__timeline {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .about :global(.about__row) {
+  .about .about__row {
     padding: 0.375rem 0;
     border-top: 1px solid var(--color-stone-500);
   }
 
-  .about :global(.about__row:first-child) {
+  .about .about__row:first-child {
     border-top: 2px solid var(--color-ink-900);
   }
 
-  .about :global(.about__row:last-child) {
+  .about .about__row:last-child {
     border-bottom: 1px solid var(--color-stone-500);
   }
 
-  .about :global(.about__role) {
+  .about .about__role {
     width: 100%;
     min-height: 3.5rem;
     display: grid;
@@ -136,58 +135,71 @@ import { about, jobs } from '../../data/site';
     gap: 1.25rem;
     align-items: start;
     padding: 0.875rem 1rem;
-    border: 0;
     border-radius: 1rem;
-    background: transparent;
-    color: var(--color-ink-900);
-    font: inherit;
-    text-align: left;
+    list-style: none;
     cursor: pointer;
   }
 
-  .about :global(.about__role:hover) {
-    box-shadow: inset 0 0 0 2px var(--color-ink-900);
+  .about .about__role::-webkit-details-marker {
+    display: none;
   }
 
-  .about :global(.about__role.is-open) {
+  .about .about__item[open] {
     background: var(--color-white);
+    border-radius: 1rem;
   }
 
-  .about :global(.about__role strong) {
-    font-weight: 600;
+  .about .about__item[open] .about__chevron {
+    transform: rotate(180deg);
   }
 
-  .about :global(.about__years) {
-    font-family: var(--font-display);
-    font-weight: 600;
+  /* Lines the detail up under the role title, past the years column. */
+  .about .about__detail {
+    padding: 0 3.75rem 1.25rem 9.75rem;
   }
 
-  .about :global(.about__role-text) {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
+  .about .about__detail p {
+    margin: 0;
+    font-size: 1.0625rem;
   }
 
-  .about :global(.about__summary) {
+  .about .about__detail .about__dates {
+    margin-bottom: 0.5rem;
     font-size: 0.9375rem;
     color: var(--color-ink-600);
   }
 
-  .about :global(.about__chevron) {
+  /* hover: hover keeps the highlight from sticking after a tap on touch screens. */
+  @media (hover: hover) {
+    .about .about__role:hover {
+      background: var(--color-white);
+    }
+  }
+
+  .about .about__role strong {
+    font-weight: 600;
+  }
+
+  .about .about__years {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  .about .about__chevron {
     margin-top: 0.125rem;
   }
 
-  .about :global(.about__role.is-open .about__chevron) {
-    transform: rotate(180deg);
-  }
-
   @media (max-width: 40rem) {
-    .about :global(.about__role) {
+    .about .about__role {
       grid-template-columns: minmax(0, 1fr) 1.5rem;
     }
 
-    .about :global(.about__years) {
+    .about .about__years {
       grid-column: 1 / -1;
+    }
+
+    .about .about__detail {
+      padding-inline: 1rem;
     }
   }
 </style>

@@ -1,6 +1,9 @@
 ---
 import Container from '../Container/Container.astro';
-import { work } from '../../data/site';
+import { work, type WorkCard } from '../../data/site';
+
+/** Full-width cards lay out in a row. Typed as WorkCard so it still compiles when no card uses span 6. */
+const isWide = (card: WorkCard) => card.span === 6;
 ---
 
 <section id="work" class="work" aria-labelledby="work-title">
@@ -13,7 +16,7 @@ import { work } from '../../data/site';
     <div class="work__grid">
       {
         work.cards.map((card) => (
-          <article class:list={['card', 'rise', `card--${card.tone}`, `span-${card.span}`, { 'card--tall': card.tall, 'card--wide': card.span === 6 }]}>
+          <article class:list={['card', 'rise', `card--${card.tone}`, `span-${card.span}`, { 'card--tall': card.tall, 'card--wide': isWide(card) }]}>
             {card.tall ? <p class="pill">{card.tag}</p> : <p class="card__tag type-tag">{card.tag}</p>}
             <div class="card__body">
               <h3 class:list={['card__title', card.tall ? 'card__title--feature' : 'type-h3']}>{card.title}</h3>

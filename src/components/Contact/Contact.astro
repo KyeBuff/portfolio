@@ -1,6 +1,7 @@
 ---
 import Container from '../Container/Container.astro';
-import { contact, site } from '../../data/site';
+import ContactForm from './ContactForm';
+import { contact } from '../../data/site';
 ---
 
 <section id="contact" class="contact" aria-labelledby="contact-title">
@@ -9,9 +10,6 @@ import { contact, site } from '../../data/site';
       <div class="contact__copy">
         <h2 id="contact-title" class="contact__title">{contact.heading}</h2>
         <p>{contact.body}</p>
-      </div>
-      <div class="contact__actions">
-        <a href={`mailto:${site.email}`} class="btn btn--accent">{site.email}</a>
         <ul class="contact__socials">
           {
             contact.socials.map((s) => (
@@ -22,6 +20,7 @@ import { contact, site } from '../../data/site';
           }
         </ul>
       </div>
+      <ContactForm client:visible {...contact.form} />
     </div>
   </Container>
 </section>
@@ -36,15 +35,20 @@ import { contact, site } from '../../data/site';
     color: var(--color-white);
     border-radius: 2.25rem;
     padding: clamp(2.25rem, 6vw, 5rem);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  /* The global ink outline would vanish on the dark card. */
+  .contact__card :global(:focus-visible) {
+    outline-color: var(--color-white);
   }
 
   .contact__copy {
-    max-width: 45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
   }
 
   .contact__title {
@@ -62,11 +66,8 @@ import { contact, site } from '../../data/site';
     font-size: 1.25rem;
   }
 
-  .contact__actions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.875rem;
-    align-items: flex-start;
+  .contact__socials {
+    margin-top: auto;
   }
 
   .contact__socials {
@@ -84,5 +85,88 @@ import { contact, site } from '../../data/site';
     min-height: 2.75rem;
     display: inline-flex;
     align-items: center;
+  }
+
+  .contact__card :global(.contact-form) {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .contact__card :global(.contact-form__row) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1.25rem;
+  }
+
+  .contact__card :global(.contact-form__field) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .contact__card :global(.contact-form__label) {
+    font-weight: 600;
+  }
+
+  .contact__card :global(.contact-form__input) {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--color-stone-600);
+    border-radius: 0.875rem;
+    background: transparent;
+    color: var(--color-white);
+    font: inherit;
+  }
+
+  .contact__card :global(textarea.contact-form__input) {
+    resize: vertical;
+  }
+
+  .contact__card :global(.contact-form__input:hover) {
+    border-color: var(--color-stone-300);
+  }
+
+  .contact__card :global(.contact-form__input:focus-visible) {
+    border-color: var(--color-white);
+    outline-offset: 2px;
+  }
+
+  .contact__card :global(.contact-form__input[aria-invalid='true']) {
+    border-color: var(--color-accent);
+  }
+
+  .contact__card :global(.contact-form__error),
+  .contact__card :global(.contact-form__status.is-error) {
+    color: var(--color-accent);
+  }
+
+  .contact__card :global(.contact-form__error) {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .contact__card :global(.contact-form__trap) {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .contact__card :global(.contact-form__footer) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .contact__card :global(.contact-form__footer .btn[aria-disabled='true']) {
+    cursor: progress;
+    opacity: 0.8;
+  }
+
+  .contact__card :global(.contact-form__status) {
+    margin: 0;
+    color: var(--color-ink-on-dark);
   }
 </style>
