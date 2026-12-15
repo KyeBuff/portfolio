@@ -5,6 +5,7 @@ import preact from '@astrojs/preact';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://kyebuff.github.io',
   integrations: [preact()],
   vite: {
     // three.js is ~550 kB minified and is loaded on its own, after the page.
