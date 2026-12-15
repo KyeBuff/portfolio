@@ -38,7 +38,7 @@ export default function TestimonialCarousel({ heading, items }: TestimonialCarou
       <div class="testimonials__card rise">
         <div aria-live="polite" class="testimonials__viewport">
           {items.map((item, i) => (
-            <figure role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`} hidden={i !== index} class="testimonials__slide">
+            <figure role="group" aria-label={`${i + 1} of ${count}`} hidden={i !== index} class="testimonials__slide">
               <svg aria-hidden="true" width="56" height="44" viewBox="0 0 56 44" class="testimonials__mark">
                 <path d="M0 44V26C0 11 8 2 22 0l3 7C16 10 12 16 12 23h12v21H0Zm31 0V26C31 11 39 2 53 0l3 7c-9 3-13 9-13 16h12v21H31Z" />
               </svg>
