@@ -5,23 +5,32 @@ import { hero } from '../../data/site';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <!-- Marks where the head sits. Once the 3D head has loaded, clicking it plays or pauses its animation. -->
-  <button
-    type="button"
-    class="hero__stage"
-    data-head-box
-    aria-label={`${hero.headLabel}: pause animation`}
-    aria-hidden="true"
-    tabindex="-1"
-    disabled
-  ></button>
   <HeadScene />
   <Container className="hero__content">
-    <h1 id="hero-title" class="hero__title type-display">
-      {hero.headline.map((line, i) => (
-        <Fragment>{i > 0 && <br />}{line}</Fragment>
-      ))}
-    </h1>
+    <div class="hero__headline">
+      <h1 id="hero-title" class="hero__title type-display">
+        {hero.headline.map((line, i) => {
+          // On mobile and tablet, break after the greeting ("Hi,") so the head fits beside the title.
+          const [greeting, ...rest] = line.split(', ');
+          return (
+            <Fragment>
+              {i > 0 && <br />}
+              {rest.length ? <Fragment>{greeting},<br class="hero__mobile-break" /><span class="hero__mobile-space"> </span>{rest.join(', ')}</Fragment> : line}
+            </Fragment>
+          );
+        })}
+      </h1>
+      <!-- Marks where the head sits. Once the 3D head has loaded, clicking it plays or pauses its animation. -->
+      <button
+        type="button"
+        class="hero__stage"
+        data-head-box
+        aria-label={`${hero.headLabel}: pause animation`}
+        aria-hidden="true"
+        tabindex="-1"
+        disabled
+      ></button>
+    </div>
     {hero.intro.map((paragraph) => (
       <p class="hero__intro type-lead">
         {paragraph.map((run) =>
@@ -54,12 +63,13 @@ import { hero } from '../../data/site';
     overflow: hidden;
   }
 
+  /* Desktop: the head fills a column on the right of the hero, clear of the text. */
   .hero__stage {
     position: absolute;
     top: 0;
     right: 0;
-    width: 44%;
-    min-width: 22.5rem;
+    /* Stays clear of the text column (padding + intro width + a 2.5rem gap) on narrow desktops. */
+    width: min(44%, 100% - 42rem);
     height: 100%;
     margin: 0;
     padding: 0;
@@ -72,8 +82,8 @@ import { hero } from '../../data/site';
     outline-offset: -4px;
   }
 
+  /* Static on desktop so the stage, though inside it, is placed against the whole hero. */
   :global(.hero__content) {
-    position: relative;
     padding-block: 6rem 7.5rem;
   }
 
@@ -121,16 +131,55 @@ import { hero } from '../../data/site';
     gap: 1rem;
   }
 
+  .hero__mobile-break {
+    display: none;
+  }
+
   @media (max-width: 60rem) {
+    /* On mobile and tablet the title breaks onto two lines, with the head just to its right. */
+    .hero__headline {
+      --head-size: clamp(10rem, 42vw, 16rem);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero__title {
+      flex: none;
+    }
+
     .hero__stage {
-      position: relative;
-      width: 100%;
+      position: static;
+      /* Takes the room beside the title up to --head-size; the head is drawn no wider than this box. */
+      flex: 1 1 auto;
       min-width: 0;
-      height: 23.75rem;
+      max-width: var(--head-size);
+      width: auto;
+      height: var(--head-size);
     }
 
     :global(.hero__content) {
-      padding-block: 1rem 5rem;
+      position: relative;
+      padding-block: 2.5rem 5rem;
+    }
+
+    .hero__mobile-break {
+      display: inline;
+    }
+
+    .hero__mobile-space {
+      display: none;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    /* On phones the room beside the title is tight, so the stage runs into the page gutter. */
+    .hero__headline {
+      gap: 0.75rem;
+    }
+
+    .hero__stage {
+      margin-right: -1.25rem;
     }
   }
 </style>

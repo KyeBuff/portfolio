@@ -54,7 +54,7 @@ export const site = {
 } as const;
 
 export const nav: NavItem[] = [
-  { href: '/#work', label: 'Case Studies' },
+  { href: '/#work', label: 'Work' },
   { href: '/#about', label: 'About' },
   { href: '/#contact', label: 'Contact' },
 ];
@@ -85,13 +85,13 @@ export const work = {
     {
       id: 'travelwest',
       tag: 'Critical public service · High-availability',
-      title: 'travelWEST website and apps',
+      title: 'travelWEST',
       description:
-        'Used by thousands of people every day, it combines real-time timetables, critical disruption APIs and live network map data. I led the rebuild on Next.js: mostly static pages kept current through Incremental Static Regeneration, backed by a Laravel API that handles data feed orchestration.',
+        'Used by thousands of people every day, it combines real-time timetables, critical disruption APIs and live journey planning APIs. Over the last two years, I\'ve redesigned the Journey Planner, led a full rebrand across all digital properties and delivered WCAG 2.2 AA conformance.',
       span: 4,
       tall: false,
       tone: 'ink',
-      stat: { value: '100%', label: 'JP uptime since launch' },
+      stat: { value: '100%', label: 'JP uptime since 2024 launch' },
       tech: ['Tech Lead', 'Next.js', 'Laravel', '20+ API integrations', 'WCAG 2.2 AA'],
       link: { href: 'https://lunar.build/projects/travelwest', label: 'Read the case study' },
     },
@@ -110,7 +110,7 @@ export const work = {
       tag: 'Ecommerce · Payment processing',
       title: 'Hey!Broadband',
       description:
-        "I led our takeover of the full-fibre provider's Next.js and Strapi site, then the new work: GoCardless payment processing, One Touch Switch for customers changing provider, rebuilt coverage pages, and a multi-step checkout with funnel tracking to cut drop-off.",
+        "I led our takeover of the full-fibre provider's Next.js and Strapi site. I worked with the client to integrate GoCardless payment processing, One Touch Switch and I rebuilt the checkout into a streamlined multi-step form with FibreOS API integration and funnel tracking to cut drop-off.",
       span: 2,
       tone: 'rust',
       link: { href: 'https://lunar.build/projects/heybroadband', label: 'Read the case study' },
@@ -120,7 +120,7 @@ export const work = {
       tag: 'AI · Developer tooling',
       title: 'Working with AI',
       description:
-        "I brought GitHub Copilot into Lunar in 2023 and have led our adoption of AI since. Today I run Claude in Docker AI sandboxes with strict network policies, and use MCP to connect it to our CMSs, bug reporting and ticketing. I've also raised test coverage and strengthened CI across our projects, so AI-generated code is checked automatically.",
+        "I brought GitHub Copilot into Lunar in 2023 and have led our adoption of AI since. Today I run Claude in Docker AI sandboxes with strict network policies, and use MCP to connect it to a project CMS, bug reporting and ticketing. I've also raised test coverage and strengthened CI across our projects, so AI-generated code is checked automatically.",
       span: 2,
       tone: 'paper',
     },
@@ -132,6 +132,7 @@ export const work = {
         "As a fully autonomous Lead Developer I like taking on freelance projects. My most recent build is Nestival, a showcase site for the biggest party in Pnomh Penh. It integrates the client's ticketing software and is built in Next.js and Typescript",
       span: 2,
       tone: 'ink',
+      stat: { value: '36K+', label: 'Tickets sold on the website' },
       link: { href: 'https://nestival.org', label: 'Take a look' },
     },
   ] satisfies WorkCard[],
@@ -145,10 +146,10 @@ export const about = {
     "I've built strong technical skills along the way, but I don't just deliver isolated features. At Lunar, I work closely with clients to understand their needs, build long-standing relationships, and deliver solutions that add real business value.",
   ],
   skillsIntro:
-    "I don't think specific languages and frameworks really matter these days, but for what it's worth, here's what I have experience with:",
+    "Here's what I've worked with:",
   skills: [
     'TypeScript', 'React', 'Next.js', 'Laravel', 'MySQL', 'MongoDB',
-    'Redis', 'Vue', 'Alpine.js', 'DevOps', 'Docker', 'Ansible', 'Cypress', 'Playwright', 'Vitest', 'PHPUnit', 'CI', 'AWS', 'Digital Ocean', 'Cloudflare', 'Vercel'
+    'Redis', 'Vue', 'Alpine.js', 'DevOps', 'Docker', 'Ansible', 'Cypress', 'Playwright', 'Vitest', 'PHPUnit', 'CI', 'AWS', 'WordPress', 'Directus', 'Payload', 'Digital Ocean', 'Cloudflare', 'Vercel'
   ],
   timelineHeading: 'Timeline',
   timelineHint: 'Select a role to read more about it.',
@@ -158,30 +159,26 @@ export const jobs: Job[] = [
   {
     years: '2020 – now', dates: 'Jan 2020 – present · Remote', title: 'Lead Developer', org: 'Lunar',
     overview:
-      "I lead development for Lunar's biggest clients. For travelWEST I led the rebuild of the website and Journey Planner, which has had 100% uptime since launch. For the Associated Press I built three Laravel apps used across its global newsroom, including AP Verify. I also work with OpenAthens and Gather Students, and own Lunar's travel product development.",
+      "I lead architecture and engineering across everything Lunar builds, from complex web apps to CMS sites and infrastructure, designing systems that stay fast and reliable, reviewing code, mentoring developers and working with stakeholders.",
   },
   {
     years: '2019 – 2021', dates: 'Nov 2019 – Mar 2021 · Part-time', title: 'Coding Bootcamp Instructor', org: 'Develop Me',
     overview:
-      'I taught HTML, CSS, JavaScript and React to four Develop Me cohorts, around 50 people moving into tech careers, on the same course I graduated from in 2017.',
+      'I taught a 6 week front-end development course to around 50 students moving into tech. The course covered HTML, CSS, React and Web Accessibility',
   },
   {
     years: '2019 – 2020', dates: 'Jan 2019 – Jan 2020', title: 'Mid-Level Software Developer', org: 'Swoop Patagonia, Antarctica and Arctic',
     overview:
-      "At Swoop I moved the Adventure Planner, the company's booking tool, to Laravel and React, and built the customer reviews app that fed UX improvements across the site.",
+      "At Swoop I rebuilt the customer Adventure Planner, wrestled with legacy code and created the customer reviews and feedback app that fed into improvements across the business.",
   },
   {
     years: '2018 – 2019', dates: 'Jan 2018 – Jan 2019', title: 'Developer', org: 'Lunar',
     overview:
-      "My first role after the bootcamp: building projects for Lunar's clients across many languages and frameworks, and helping out as a teaching assistant at Develop Me, Lunar's partner company.",
+      "My first role after the bootcamp: building projects for Lunar's clients across many languages and frameworks. I was also employed as a teaching assistant at Develop Me which gave me valuable experience teaching and mentoring juniors.",
   },
   {
     years: '2017', dates: '2017', title: 'Coding Fellowship', org: 'Develop Me Training',
     overview: 'An intensive 12-week, hands-on web development programme, finishing with a paid industry placement.',
-  },
-  {
-    years: '2006 – 2008', dates: '2006 – 2008', title: 'BTEC National Diploma in IT', org: 'City of Bristol College',
-    overview: 'Level 3 BTEC National Diploma in Information Technology.',
   },
 ];
 

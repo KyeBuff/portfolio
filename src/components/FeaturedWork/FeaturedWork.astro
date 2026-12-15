@@ -203,8 +203,9 @@ const isWide = (card: WorkCard) => card.span === 6;
     margin-top: auto;
   }
 
-  .card--tall .card__link {
-    margin-top: 0;
+  /* The meta block already sits at the bottom, so the link follows it with extra room instead. */
+  .card__meta + .card__link {
+    margin-top: 1rem;
   }
 
   .card--wide {

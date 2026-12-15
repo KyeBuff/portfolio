@@ -4,6 +4,7 @@ import { makeKye } from './kye-model';
 const MOTION_KEY = 'portfolio:motion-paused';
 const DOCK_SIZE = 48; // px, the head's size once docked in the header
 const DOCK_DISTANCE = 260; // px of scrolling over which the head glides into the header
+const HERO_SCALE = 1.1; // the head's size in the hero, relative to the height of its stage
 
 interface Placement {
   dock: number; // 0 = in the hero, 1 = docked in the header
@@ -73,7 +74,8 @@ export function startHeadScene(): void {
     const k = cr.width && canvas.clientWidth ? cr.width / canvas.clientWidth : 1;
     const toX = (v: number) => (v - cr.left) / k;
     const toY = (v: number) => (v - cr.top) / k;
-    const s0 = hb.height / k;
+    // Never wider than the stage, so the head stays clear of the hero text.
+    const s0 = Math.min((hb.height / k) * HERO_SCALE, hb.width / k);
     const x0 = toX(hb.left + hb.width / 2);
     const y0 = toY(hb.top + hb.height / 2);
     const headTop = y0 - s0 * 0.39;
