@@ -129,7 +129,7 @@ export const work = {
       tag: 'Freelance work',
       title: 'Nestival',
       description:
-        "As a fully autonomous Lead Developer I like taking on freelance projects. My most recent build is Nestival, a showcase site for the biggest party in Pnomh Penh. It integrates the client's ticketing software and is built in Next.js and Typescript",
+        "As a fully autonomous Lead Developer I like taking on freelance projects. My most recent build is Nestival, a showcase site for the biggest party in Pnomh Penh. It integrates the client's ticketing software and is built in Next.js and Typescript.",
       span: 2,
       tone: 'ink',
       stat: { value: '36K+', label: 'Tickets sold on the website' },
