@@ -110,7 +110,7 @@ export const work = {
       tag: 'Ecommerce · Payment processing',
       title: 'Hey!Broadband',
       description:
-        "I led our takeover of the full-fibre provider's Next.js and Strapi site. I worked with the client to integrate GoCardless payment processing, One Touch Switch and I rebuilt the checkout into a streamlined multi-step form with FibreOS API integration and funnel tracking to cut drop-off.",
+        "I led Lunar's takeover of the full-fibre provider's Next.js and Strapi site. I worked with the client to integrate GoCardless payment processing, One Touch Switch and I rebuilt the checkout into a streamlined multi-step form with FibreOS API integration and funnel tracking to cut drop-off.",
       span: 2,
       tone: 'rust',
       link: { href: 'https://lunar.build/projects/heybroadband', label: 'Read the case study' },
@@ -120,7 +120,7 @@ export const work = {
       tag: 'AI · Developer tooling',
       title: 'Working with AI',
       description:
-        "I brought GitHub Copilot into Lunar in 2023 and have led our adoption of AI since. Today I run Claude in Docker AI sandboxes with strict network policies, and use MCP to connect it to a project CMS, bug reporting and ticketing. I've also raised test coverage and strengthened CI across our projects, so AI-generated code is checked automatically.",
+        "I brought GitHub Copilot into Lunar in 2023 and have led the agency adoption of AI since. Today I run Claude in Docker AI sandboxes with strict network policies, and use MCP to connect it to a project CMS, bug reporting and ticketing. I've also raised test coverage and strengthened CI across projects, so AI-generated code is checked automatically.",
       span: 2,
       tone: 'paper',
     },
