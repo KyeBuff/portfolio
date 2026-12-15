@@ -1,6 +1,6 @@
 ---
-import Container from '../Container/Container.astro';
-import { work, type WorkCard } from '../../data/site';
+import Container from "../Container/Container.astro";
+import { work, type WorkCard } from "../../data/site";
 
 /** Full-width cards lay out in a row. Typed as WorkCard so it still compiles when no card uses span 6. */
 const isWide = (card: WorkCard) => card.span === 6;
@@ -9,43 +9,64 @@ const isWide = (card: WorkCard) => card.span === 6;
 <section id="work" class="work" aria-labelledby="work-title">
   <Container>
     <div class="work__head">
-      <h2 id="work-title" class="type-h2">{work.heading}</h2>
+      <h2 id="work-title" class="type-h2">
+        {work.heading}
+      </h2>
       <p class="work__intro">{work.intro}</p>
     </div>
 
     <div class="work__grid">
-      {
-        work.cards.map((card) => (
-          <article class:list={['card', 'rise', `card--${card.tone}`, `span-${card.span}`, { 'card--tall': card.tall, 'card--wide': isWide(card) }]}>
-            {card.tall ? <p class="pill">{card.tag}</p> : <p class="card__tag type-tag">{card.tag}</p>}
-            <div class="card__body">
-              <h3 class:list={['card__title', card.tall ? 'card__title--feature' : 'type-h3']}>{card.title}</h3>
-              <p class="card__description">{card.description}</p>
+      {work.cards.map((card: WorkCard) => (
+        <article
+          class:list={[
+            "card",
+            "rise",
+            `card--${card.tone}`,
+            `span-${card.span}`,
+            { "card--tall": card.tall, "card--wide": isWide(card) },
+          ]}
+        >
+          {card.tall ? (
+            <p class="pill">{card.tag}</p>
+          ) : (
+            <p class="card__tag type-tag">{card.tag}</p>
+          )}
+          <div class="card__body">
+            <h3
+              class:list={[
+                "card__title",
+                card.tall ? "card__title--feature" : "type-h3",
+              ]}
+            >
+              {card.title}
+            </h3>
+            <p class="card__description">{card.description}</p>
+          </div>
+          {(card.stat || card.tech) && (
+            <div class="card__meta">
+              {card.stat && (
+                <p class="card__stat">
+                  <span class="card__stat-value">{card.stat.value}</span>
+                  <span class="card__stat-label">{card.stat.label}</span>
+                </p>
+              )}
+              {card.tech && (
+                <ul class="card__tech" aria-label="Technology">
+                  {card.tech.map((t) => (
+                    <li>{t}</li>
+                  ))}
+                </ul>
+              )}
             </div>
-            {(card.stat || card.tech) && (
-              <div class="card__meta">
-                {card.stat && (
-                  <p class="card__stat">
-                    <span class="card__stat-value">{card.stat.value}</span>
-                    <span class="card__stat-label">{card.stat.label}</span>
-                  </p>
-                )}
-                {card.tech && (
-                  <ul class="card__tech" aria-label="Technology">
-                    {card.tech.map((t) => <li>{t}</li>)}
-                  </ul>
-                )}
-              </div>
-            )}
-            {card.link && (
-              <a href={card.link.href} class="text-link card__link">
-                {card.link.label}
-                <span class="visually-hidden">: {card.title}</span>
-              </a>
-            )}
-          </article>
-        ))
-      }
+          )}
+          {card.link && (
+            <a href={card.link.href} class="text-link card__link">
+              {card.link.label}
+              <span class="visually-hidden">: {card.title}</span>
+            </a>
+          )}
+        </article>
+      ))}
     </div>
   </Container>
 </section>
@@ -80,10 +101,18 @@ const isWide = (card: WorkCard) => card.span === 6;
     gap: 1.25rem;
   }
 
-  .span-2 { grid-column: span 2; }
-  .span-3 { grid-column: span 3; }
-  .span-4 { grid-column: span 4; }
-  .span-6 { grid-column: span 6; }
+  .span-2 {
+    grid-column: span 2;
+  }
+  .span-3 {
+    grid-column: span 3;
+  }
+  .span-4 {
+    grid-column: span 4;
+  }
+  .span-6 {
+    grid-column: span 6;
+  }
 
   .card {
     border-radius: var(--radius-card);
